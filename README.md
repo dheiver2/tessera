@@ -601,3 +601,7 @@ tessera/
 **MIT** · made by [@dheiver2](https://github.com/dheiver2)
 
 </div>
+
+## Intellectual property
+
+This project is the intellectual property of **Mangaba AI** ([mangaba.ia.br](https://mangaba.ia.br)). Mangaba AI is being incorporated in Brazil; until then, ownership is held by its founder, Dheiver Santos, and will be fully assigned to the company. Released under the [MIT License](LICENSE), which allows commercial use.
