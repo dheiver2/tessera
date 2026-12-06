@@ -31,14 +31,23 @@ const TOOL = {
 // escreveu numa volta anterior.
 export const FINAL_NUDGE = 'Stop using tools now. Give your final answer, in exactly the format the task asks for.';
 
-export async function runCodemode(prompt, { chat, maxTurns = 8, timeoutMs = 5000 } = {}) {
+export async function runCodemode(prompt, { chat, maxTurns = 8, timeoutMs = 5000, retryDelayMs = 2000 } = {}) {
   const messages = [{ role: 'system', content: CODEMODE_SYSTEM }, { role: 'user', content: prompt }];
   let runs = 0;
   let lastText = '';
   for (let turn = 0; turn < maxTurns; turn += 1) {
     const last = turn === maxTurns - 1;
     if (last) messages.push({ role: 'user', content: FINAL_NUDGE });
-    const msg = await chat(messages, last ? null : [TOOL]);
+    // Uma falha do gateway no meio não joga fora o trabalho: tenta de novo uma vez e, se
+    // falhar de novo, devolve o último texto que já tinha (ou propaga o erro, sem texto).
+    let msg;
+    try { msg = await chat(messages, last ? null : [TOOL]); } catch (e) {
+      await new Promise((r) => setTimeout(r, retryDelayMs));
+      try { msg = await chat(messages, last ? null : [TOOL]); } catch (e2) {
+        if (lastText) return { answer: lastText, turns: turn + 1, runs };
+        throw e2;
+      }
+    }
     const calls = msg?.tool_calls ?? [];
     const text = String(msg?.content ?? '').trim();
     if (text) lastText = text;

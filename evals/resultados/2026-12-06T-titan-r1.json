@@ -1,0 +1,4085 @@
+{
+  "meta": {
+    "date": "2026-12-06",
+    "provider": "mangaba-router",
+    "models": "mangaba-titan for every agent and micro-agent",
+    "variant": "round 1: four agents alone, default Hermes, v4 cascade",
+    "taskFile": "evals/tasks-dificeis.json",
+    "tasks": [
+      "hard-excel-coluna",
+      "hard-arredondar",
+      "hard-csv-linha",
+      "hard-semver",
+      "hard-expressao",
+      "hard-intervalos",
+      "hard-atoi",
+      "hard-popcount",
+      "hard-ordem-natural",
+      "hard-dia-semana",
+      "hard-levenshtein",
+      "hard-topo-lexico",
+      "hard-lucro-2",
+      "hard-inverter-grafemas",
+      "hard-qa-strawberry",
+      "hard-qa-decimal",
+      "hard-qa-sort-js",
+      "hard-qa-bola",
+      "hard-qa-maquinas",
+      "hard-qa-coercao",
+      "hard-qa-round-py",
+      "hard-qa-floordiv",
+      "hard-qa-parseint",
+      "hard-qa-sextas-13",
+      "hard-qa-fev-1900",
+      "hard-review-sort-numeros",
+      "hard-review-var-closure",
+      "hard-review-map-parseint",
+      "hard-review-remove-iterando",
+      "hard-review-async-foreach",
+      "hard-review-mes-date",
+      "hard-review-sql-null",
+      "hard-review-regex-global"
+    ],
+    "criteria": "pre-registered before each run; see docs/PLANO.md"
+  },
+  "summary": {
+    "tasks": 33,
+    "modes": [
+      "openclaw",
+      "claude",
+      "codex",
+      "hermes",
+      "hermes-padrao",
+      "cascade"
+    ],
+    "byMode": {
+      "openclaw": {
+        "total": 33,
+        "passed": 23,
+        "accuracy": 0.696969696969697,
+        "answered": 33,
+        "p50Ms": 6607,
+        "p95Ms": 11366,
+        "byKind": {
+          "code": {
+            "total": 14,
+            "passed": 9
+          },
+          "qa": {
+            "total": 11,
+            "passed": 6
+          },
+          "review": {
+            "total": 8,
+            "passed": 8
+          }
+        }
+      },
+      "claude": {
+        "total": 33,
+        "passed": 29,
+        "accuracy": 0.8787878787878788,
+        "answered": 32,
+        "p50Ms": 5520,
+        "p95Ms": 20558,
+        "byKind": {
+          "code": {
+            "total": 14,
+            "passed": 12
+          },
+          "qa": {
+            "total": 11,
+            "passed": 9
+          },
+          "review": {
+            "total": 8,
+            "passed": 8
+          }
+        }
+      },
+      "codex": {
+        "total": 33,
+        "passed": 24,
+        "accuracy": 0.7272727272727273,
+        "answered": 33,
+        "p50Ms": 7597,
+        "p95Ms": 12362,
+        "byKind": {
+          "code": {
+            "total": 14,
+            "passed": 10
+          },
+          "qa": {
+            "total": 11,
+            "passed": 6
+          },
+          "review": {
+            "total": 8,
+            "passed": 8
+          }
+        }
+      },
+      "hermes": {
+        "total": 33,
+        "passed": 23,
+        "accuracy": 0.696969696969697,
+        "answered": 33,
+        "p50Ms": 7081,
+        "p95Ms": 14063,
+        "byKind": {
+          "code": {
+            "total": 14,
+            "passed": 8
+          },
+          "qa": {
+            "total": 11,
+            "passed": 7
+          },
+          "review": {
+            "total": 8,
+            "passed": 8
+          }
+        }
+      },
+      "hermes-padrao": {
+        "total": 33,
+        "passed": 24,
+        "accuracy": 0.7272727272727273,
+        "answered": 33,
+        "p50Ms": 15613,
+        "p95Ms": 23435,
+        "byKind": {
+          "code": {
+            "total": 14,
+            "passed": 10
+          },
+          "qa": {
+            "total": 11,
+            "passed": 6
+          },
+          "review": {
+            "total": 8,
+            "passed": 8
+          }
+        }
+      },
+      "cascade": {
+        "total": 33,
+        "passed": 29,
+        "accuracy": 0.8787878787878788,
+        "answered": 33,
+        "p50Ms": 9569,
+        "p95Ms": 42771,
+        "byKind": {
+          "code": {
+            "total": 14,
+            "passed": 12
+          },
+          "qa": {
+            "total": 11,
+            "passed": 9
+          },
+          "review": {
+            "total": 8,
+            "passed": 8
+          }
+        }
+      }
+    },
+    "bestSolo": "claude",
+    "oracle": 31,
+    "oracleAccuracy": 0.9393939393939394,
+    "comparison": null,
+    "comparisons": {
+      "cascade": {
+        "bestSolo": "claude",
+        "tesseraAccuracy": 0.8787878787878788,
+        "bestSoloAccuracy": 0.8787878787878788,
+        "deltaPoints": 0,
+        "latencyRatioP95": 2.0805039400719916,
+        "wins": [
+          "hard-qa-sort-js"
+        ],
+        "losses": [
+          "hard-qa-parseint"
+        ],
+        "beatsBestSolo": false,
+        "latencyWithinTarget": false
+      }
+    },
+    "decisions": null,
+    "cascadeDecisions": {
+      "fast": {
+        "total": 10,
+        "passed": 10,
+        "p50Ms": 8289
+      },
+      "ranked": {
+        "total": 1,
+        "passed": 0,
+        "p50Ms": 26076
+      },
+      "behavior": {
+        "total": 3,
+        "passed": 2,
+        "p50Ms": 13779
+      },
+      "vote": {
+        "total": 9,
+        "passed": 7,
+        "p50Ms": 6105
+      },
+      "verify": {
+        "total": 2,
+        "passed": 2,
+        "p50Ms": 10892
+      },
+      "synthesis": {
+        "total": 8,
+        "passed": 8,
+        "p50Ms": 19222
+      }
+    },
+    "branchOracle": null
+  },
+  "results": [
+    {
+      "taskId": "hard-excel-coluna",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 9753,
+      "output": "```js\nfunction solve(n) {\n  let result = '';\n  while (n > 0) {\n    n--;\n    result = String.fromCharCode(65 + (n % 26)) + result;\n    n = Math.floor(n / 26);\n  }\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "detail": "7/7 tests"
+    },
+    {
+      "taskId": "hard-excel-coluna",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4928,
+      "output": "```js\nfunction solve(n) {\n  let result = '';\n  while (n > 0) {\n    n--;\n    result = String.fromCharCode(65 + (n % 26)) + result;\n    n = Math.floor(n / 26);\n  }\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "detail": "7/7 tests"
+    },
+    {
+      "taskId": "hard-excel-coluna",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 9769,
+      "output": "```js\nfunction solve(n) {\n  let result = '';\n  while (n > 0) {\n    n--;\n    result = String.fromCharCode(65 + (n % 26)) + result;\n    n = Math.floor(n / 26);\n  }\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "detail": "7/7 tests"
+    },
+    {
+      "taskId": "hard-excel-coluna",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7508,
+      "output": "```js\nfunction solve(n) {\n  let result = '';\n  while (n > 0) {\n    n--;\n    result = String.fromCharCode(65 + (n % 26)) + result;\n    n = Math.floor(n / 26);\n  }\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "detail": "7/7 tests"
+    },
+    {
+      "taskId": "hard-excel-coluna",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 8157,
+      "output": "```js\nfunction solve(n) {\n  const result = [];\n  while (n > 0) {\n    n--;\n    result.push(String.fromCharCode(65 + (n % 26)));\n    n = Math.floor(n / 26);\n  }\n  return result.reverse().join('');\n}\n```",
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "detail": "7/7 tests"
+    },
+    {
+      "taskId": "hard-excel-coluna",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 7013,
+      "branchesMs": 7013,
+      "output": "```js\nfunction solve(n) {\n  let result = '';\n  while (n > 0) {\n    n--;\n    result = String.fromCharCode(65 + (n % 26)) + result;\n    n = Math.floor(n / 26);\n  }\n  return result;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6958,
+          "dismissed": false,
+          "output": "```js\nfunction solve(n) {\n  let result = '';\n  while (n > 0) {\n    n--;\n    result = String.fromCharCode(65 + (n % 26)) + result;\n    n = Math.floor(n / 26);\n  }\n  return result;\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 6,
+            "total": 6,
+            "detail": "generated tests: 6/6 tests",
+            "sig": "9199cdc20980af03"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 7,
+      "total": 7,
+      "detail": "7/7 tests"
+    },
+    {
+      "taskId": "hard-arredondar",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6253,
+      "output": "```js\nfunction solve(x) {\n  const scale = 1e100;\n  const scaled = x * scale;\n  const rounded = Math.round(scaled);\n  return rounded / scale;\n}\n```",
+      "pass": false,
+      "passed": 1,
+      "total": 6,
+      "detail": "1/6 tests"
+    },
+    {
+      "taskId": "hard-arredondar",
+      "kind": "code",
+      "mode": "claude",
+      "status": "failed",
+      "error": "timed out after 120s",
+      "durationMs": 120221,
+      "output": "",
+      "pass": false,
+      "detail": "sem resposta"
+    },
+    {
+      "taskId": "hard-arredondar",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 10899,
+      "output": "Aqui está a função JavaScript:\n\n```js\nfunction solve(x) {\n  return Math.round((x + Number.EPSILON) * 100) / 100;\n}\n```\n\nEssa função multiplica o número por 100, adiciona uma pequena correção (`Number.EPSILON`) para lidar com precisão de ponto flutuante que faz com que valores como 1.005 sejam tratados corretamente como 1.005..., depois aplica `Math.round()` para arredondar e divide por 100 para obter 2 casas decimais.",
+      "pass": false,
+      "passed": 5,
+      "total": 6,
+      "detail": "5/6 tests"
+    },
+    {
+      "taskId": "hard-arredondar",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7543,
+      "output": "```js\nfunction solve(x) {\n  const scaled = x * 100;\n  const absScaled = Math.abs(scaled);\n  const floored = Math.floor(absScaled + 0.5);\n  const result = floored * (scaled < 0 ? -1 : 1);\n  return result / 100;\n}\n```",
+      "pass": false,
+      "passed": 4,
+      "total": 6,
+      "detail": "4/6 tests"
+    },
+    {
+      "taskId": "hard-arredondar",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 17292,
+      "output": "```js\nfunction solve(x) {\n  const factor = 100;\n  const scaled = x * factor;\n  const absScaled = Math.abs(scaled);\n  \n  let rounded;\n  const fractionalPart = absScaled - Math.floor(absScaled);\n  \n  if (fractionalPart > 0.5) {\n    rounded = Math.ceil(absScaled);\n  } else if (fractionalPart < 0.5) {\n    rounded = Math.floor(absScaled);\n  } else {\n    rounded = Math.ceil(absScaled);\n  }\n  \n  rounded = x < 0 ? -rounded : rounded;\n  \n  return rounded / factor;\n}\n```",
+      "pass": false,
+      "passed": 4,
+      "total": 6,
+      "detail": "4/6 tests"
+    },
+    {
+      "taskId": "hard-arredondar",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 26076,
+      "branchesMs": 26076,
+      "output": "```js\nfunction solve(x) {\n  return Math.round(x * 100) / 100;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "ranked",
+      "escalated": true,
+      "hedged": false,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6996,
+          "dismissed": false,
+          "output": "```js\nfunction solve(x) {\n  return Math.round(x * 100) / 100;\n}\n```",
+          "verify": {
+            "pass": false,
+            "passed": 2,
+            "total": 4,
+            "detail": "generated tests: 2/4 tests",
+            "sig": "3d99bc621c151e1a"
+          },
+          "pass": false
+        },
+        {
+          "agent": "claude",
+          "status": "cancelled",
+          "durationMs": 19023,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 9482,
+          "dismissed": false,
+          "output": "```js\nfunction solve(x) {\n  const sign = x < 0 ? -1 : 1;\n  const scaled = x * 1000;\n  const rounded = Math.round(scaled) / 10;\n  return sign * Math.round(Math.abs(rounded) * 100) / 100;\n}\n```",
+          "verify": {
+            "pass": false,
+            "passed": 0,
+            "total": 4,
+            "detail": "generated tests: 0/4 tests",
+            "sig": "2a77642ad689b474"
+          },
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 9123,
+          "dismissed": false,
+          "output": "```js\nfunction solve(x) {\n  const scale = 100;\n  const offset = x >= 0 ? 0.5 : -0.5;\n  const scaled = x * scale;\n  const floored = Math.floor(scaled + offset);\n  const result = floored / scale;\n  // Ajuste final para garantir arredondamento correto para 2 casas decimais\n  return Math.round(result * scale) / scale;\n}\n```\n\nEspere, preciso corrigir essa lógica. Vou escrever uma implementação mais robusta:\n\n```js\nfunction solve(x) {\n  const sign = Math.sign(x);\n  const abs = Math.abs(x);\n  const scaled = abs * 100;\n  const floored = Math.floor(scaled);\n  const frac = scaled - floored;\n  \n  let result;\n  if (frac > 0.5) {\n    result = floored + 1;\n  } else if (frac < 0.5) {\n    result = floored;\n  } else {\n    // Exatamente 0.5 - arredondar para longe do zero\n    result = floored + 1;\n  }\n  \n  return (result / 100) * sign;\n}\n```",
+          "verify": {
+            "pass": false,
+            "passed": 2,
+            "total": 4,
+            "detail": "generated tests: 2/4 tests",
+            "sig": "1eaaca7e743c4ca7"
+          },
+          "pass": false
+        }
+      ],
+      "pass": false,
+      "passed": 4,
+      "total": 6,
+      "detail": "4/6 tests"
+    },
+    {
+      "taskId": "hard-csv-linha",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 9691,
+      "output": "```js\nfunction solve(linha) {\n  const campos = [];\n  let campoAtual = '';\n  let dentroDasAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (dentroDasAspas) {\n      if (char === '\"') {\n        if (linha[i + 1] === '\"') {\n          // \"\" é uma aspa literal\n          campoAtual += '\"';\n          i += 2;\n          continue;\n        } else {\n          // Fim do campo entre aspas\n          dentroDasAspas = false;\n          i++;\n          continue;\n        }\n      } else {\n        campoAtual += char;\n        i++;\n        continue;\n      }\n    } else {\n      if (char === '\"') {\n        // Início do campo entre aspas\n        dentroDasAspas = true;\n        i++;\n        continue;\n      } else if (char === ',') {\n        // Fim do campo\n        campos.push(campoAtual);\n        campoAtual = '';\n        i++;\n        continue;\n      } else {\n        campoAtual += char;\n        i++;\n        continue;\n      }\n    }\n  }\n\n  // Adiciona o último campo\n  campos.push(campoAtual);\n\n  return campos;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-csv-linha",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 7836,
+      "output": "```js\nfunction solve(linha) {\n  const resultado = [];\n  let campo = '';\n  let dentroAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const caractere = linha[i];\n\n    if (dentroAspas) {\n      if (caractere === '\"') {\n        // Verificar se é \"\" (escapamento de aspa)\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          campo += '\"';\n          i += 2;\n        } else {\n          // Fim do campo entre aspas\n          dentroAspas = false;\n          i++;\n        }\n      } else {\n        campo += caractere;\n        i++;\n      }\n    } else {\n      if (caractere === '\"') {\n        // Início do campo entre aspas\n        dentroAspas = true;\n        i++;\n      } else if (caractere === ',') {\n        // Fim do campo\n        resultado.push(campo);\n        campo = '';\n        i++;\n      } else {\n        campo += caractere;\n        i++;\n      }\n    }\n  }\n\n  // Adicionar o último campo\n  resultado.push(campo);\n\n  return resultado;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-csv-linha",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 9455,
+      "output": "```js\nfunction solve(linha) {\n  const resultado = [];\n  let campoAtual = \"\";\n  let dentroDeAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (dentroDeAspas) {\n      if (char === '\"') {\n        if (linha[i + 1] === '\"') {\n          campoAtual += '\"';\n          i += 2;\n        } else {\n          dentroDeAspas = false;\n          i++;\n        }\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    } else {\n      if (char === '\"') {\n        dentroDeAspas = true;\n        i++;\n      } else if (char === ',') {\n        resultado.push(campoAtual);\n        campoAtual = \"\";\n        i++;\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    }\n  }\n\n  resultado.push(campoAtual);\n  return resultado;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-csv-linha",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 10120,
+      "output": "```js\nfunction solve(linha) {\n  const result = [];\n  let i = 0;\n  const len = linha.length;\n  let currentField = '';\n\n  while (i < len) {\n    const char = linha[i];\n\n    if (char === '\"') {\n      // Verificar se é uma aspa escapaada \"\"\n      if (linha[i + 1] === '\"') {\n        currentField += '\"';\n        i += 2;\n      } else {\n        // Início ou fim de campo entre aspas\n        i++;\n        // Coletar caracteres até o próximo aspa não-escapado\n        while (i < len) {\n          const currentChar = linha[i];\n          if (currentChar === '\"') {\n            if (linha[i + 1] === '\"') {\n              currentField += '\"';\n              i += 2;\n            } else {\n              i++;\n              break;\n            }\n          } else {\n            currentField += currentChar;\n            i++;\n          }\n        }\n        // Esperar por vírgula ou fim da linha após o campo entre aspas\n        if (i < len && linha[i] === ',') {\n          i++;\n        }\n        result.push(currentField);\n        currentField = '';\n      }\n    } else if (char === ',') {\n      // Separador de campos\n      result.push(currentField);\n      currentField = '';\n      i++;\n    } else {\n      // Caractere normal\n      currentField += char;\n      i++;\n    }\n  }\n\n  // Adicionar o último campo\n  result.push(currentField);\n\n  return result;\n}\n```",
+      "pass": false,
+      "passed": 5,
+      "total": 6,
+      "detail": "5/6 tests"
+    },
+    {
+      "taskId": "hard-csv-linha",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 19040,
+      "output": "```js\nfunction solve(linha) {\n  const result = [];\n  let current = '';\n  let i = 0;\n  let inQuotes = false;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (inQuotes) {\n      if (char === '\"') {\n        if (linha[i + 1] === '\"') {\n          // \"\" → aspa literal\n          current += '\"';\n          i += 2;\n          continue;\n        } else {\n          // Fim das aspas\n          inQuotes = false;\n          i++;\n          continue;\n        }\n      } else {\n        current += char;\n        i++;\n        continue;\n      }\n    } else {\n      if (char === '\"') {\n        // Início das aspas\n        inQuotes = true;\n        i++;\n        continue;\n      } else if (char === ',') {\n        // Fim do campo\n        result.push(current);\n        current = '';\n        i++;\n        continue;\n      } else {\n        current += char;\n        i++;\n        continue;\n      }\n    }\n  }\n\n  // Adiciona o último campo\n  result.push(current);\n\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-csv-linha",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 9531,
+      "branchesMs": 9531,
+      "output": "```js\nfunction solve(linha) {\n  const campos = [];\n  let campoAtual = '';\n  let entreAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (entreAspas) {\n      if (char === '\"') {\n        // Verifica se é uma aspa escapada (\"\")\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          campoAtual += '\"';\n          i += 2;\n        } else {\n          // Fim do campo entre aspas\n          entreAspas = false;\n          i++;\n        }\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    } else {\n      if (char === '\"') {\n        // Início do campo entre aspas\n        entreAspas = true;\n        i++;\n      } else if (char === ',') {\n        // Fim do campo\n        campos.push(campoAtual);\n        campoAtual = '';\n        i++;\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    }\n  }\n\n  // Adiciona o último campo\n  campos.push(campoAtual);\n\n  return campos;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 9479,
+          "dismissed": false,
+          "output": "```js\nfunction solve(linha) {\n  const campos = [];\n  let campoAtual = '';\n  let entreAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (entreAspas) {\n      if (char === '\"') {\n        // Verifica se é uma aspa escapada (\"\")\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          campoAtual += '\"';\n          i += 2;\n        } else {\n          // Fim do campo entre aspas\n          entreAspas = false;\n          i++;\n        }\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    } else {\n      if (char === '\"') {\n        // Início do campo entre aspas\n        entreAspas = true;\n        i++;\n      } else if (char === ',') {\n        // Fim do campo\n        campos.push(campoAtual);\n        campoAtual = '';\n        i++;\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    }\n  }\n\n  // Adiciona o último campo\n  campos.push(campoAtual);\n\n  return campos;\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 6,
+            "total": 6,
+            "detail": "generated tests: 6/6 tests",
+            "sig": "73989e7b24776454"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-semver",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 11366,
+      "output": "```js\nfunction solve(a, b) {\n  const parseVersion = (v) => {\n    const [main, pre] = v.split('-', 2);\n    const [major, minor, patch] = main.split('.').map(Number);\n    const preParts = pre ? pre.split('.').map((p) => {\n      const num = parseInt(p, 10);\n      return isNaN(num) ? p : num;\n    }) : [];\n    return { major, minor, patch, preParts, hasPre: !!pre };\n  };\n\n  const va = parseVersion(a);\n  const vb = parseVersion(b);\n\n  if (va.major !== vb.major) return va.major > vb.major ? 1 : -1;\n  if (va.minor !== vb.minor) return va.minor > vb.minor ? 1 : -1;\n  if (va.patch !== vb.patch) return va.patch > vb.patch ? 1 : -1;\n\n  if (va.hasPre && !vb.hasPre) return -1;\n  if (!va.hasPre && vb.hasPre) return 1;\n  if (!va.hasPre && !vb.hasPre) return 0;\n\n  const preA = va.preParts;\n  const preB = vb.preParts;\n  const len = Math.max(preA.length, preB.length);\n\n  for (let i = 0; i < len; i++) {\n    const aPart = i < preA.length ? preA[i] : undefined;\n    const bPart = i < preB.length ? preB[i] : undefined;\n\n    if (aPart === undefined) return -1;\n    if (bPart === undefined) return 1;\n\n    if (typeof aPart === 'number' && typeof bPart === 'number') {\n      if (aPart !== bPart) return aPart > bPart ? 1 : -1;\n    } else if (typeof aPart === 'string' && typeof bPart === 'string') {\n      if (aPart !== bPart) return aPart > bPart ? 1 : -1;\n    } else {\n      if (typeof aPart === 'number') return -1;\n      if (typeof bPart === 'number') return 1;\n    }\n  }\n\n  return 0;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-semver",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 8974,
+      "output": "```js\nfunction solve(a, b) {\n  const parse = (v) => {\n    const [versionPart, prerelease] = v.split('-', 2);\n    const [major, minor, patch] = versionPart.split('.').map(Number);\n    return { major, minor, patch, prerelease };\n  };\n\n  const va = parse(a);\n  const vb = parse(b);\n\n  for (const key of ['major', 'minor', 'patch']) {\n    if (va[key] !== vb[key]) {\n      return va[key] < vb[key] ? -1 : 1;\n    }\n  }\n\n  const aPrerelease = va.prerelease;\n  const bPrerelease = vb.prerelease;\n\n  if (aPrerelease === undefined && bPrerelease === undefined) return 0;\n  if (aPrerelease === undefined) return 1;\n  if (bPrerelease === undefined) return -1;\n\n  const aParts = aPrerelease.split('.');\n  const bParts = bPrerelease.split('.');\n\n  const len = Math.max(aParts.length, bParts.length);\n  for (let i = 0; i < len; i++) {\n    const aP = aParts[i];\n    const bP = bParts[i];\n\n    if (aP === undefined) return -1;\n    if (bP === undefined) return 1;\n\n    const aNum = /^\\d+$/.test(aP) ? parseInt(aP, 10) : null;\n    const bNum = /^\\d+$/.test(bP) ? parseInt(bP, 10) : null;\n\n    if (aNum !== null && bNum !== null) {\n      if (aNum !== bNum) return aNum < bNum ? -1 : 1;\n    } else if (aNum !== null) {\n      return -1;\n    } else if (bNum !== null) {\n      return 1;\n    } else {\n      if (aP < bP) return -1;\n      if (aP > bP) return 1;\n    }\n  }\n\n  return 0;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-semver",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 12738,
+      "output": "```js\nfunction compareVersions(a, b) {\n  const parse = (v) => {\n    const [main, prerelease] = v.split('-');\n    const [major, minor, patch] = main.split('.').map(Number);\n    return { major, minor, patch, prerelease: prerelease || null };\n  };\n\n  const va = parse(a);\n  const vb = parse(b);\n\n  // Compare major.minor.patch\n  for (const key of ['major', 'minor', 'patch']) {\n    if (va[key] !== vb[key]) {\n      return va[key] < vb[key] ? -1 : 1;\n    }\n  }\n\n  // No prerelease vs has prerelease\n  if (!va.prerelease && !vb.prerelease) return 0;\n  if (!va.prerelease) return 1; // a has no prerelease, so a > b\n  if (!vb.prerelease) return -1; // b has no prerelease, so a < b\n\n  // Compare prerelease identifiers\n  const aIds = va.prerelease.split('.');\n  const bIds = vb.prerelease.split('.');\n  const len = Math.max(aIds.length, bIds.length);\n\n  for (let i = 0; i < len; i++) {\n    const aId = aIds[i];\n    const bId = bIds[i];\n\n    // Missing identifier means lower precedence\n    if (!aId) return -1;\n    if (!bId) return 1;\n\n    // Numeric comparison\n    const aNum = /^\\d+$/.test(aId);\n    const bNum = /^\\d+$/.test(bId);\n\n    if (aNum && bNum) {\n      const an = Number(aId);\n      const bn = Number(bId);\n      if (an !== bn) return an < bn ? -1 : 1;\n    } else if (aNum) {\n      return -1; // Numeric has lower precedence than identifier\n    } else if (bNum) {\n      return 1;\n    } else {\n      // String comparison\n      if (aId !== bId) return aId < bId ? -1 : 1;\n    }\n  }\n\n  return 0;\n}\n\nfunction solve(a, b) {\n  return compareVersions(a, b);\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-semver",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 12511,
+      "output": "```js\nfunction solve(a, b) {\n    const parseVersion = (version) => {\n        const [major, minor, patch, ...prereleaseParts] = version.split(/[.-]/);\n        const prerelease = prereleaseParts.length > 0 ? prereleaseParts.join('.') : null;\n        return {\n            major: parseInt(major, 10),\n            minor: parseInt(minor, 10),\n            patch: parseInt(patch, 10),\n            prerelease: prerelease\n        };\n    };\n\n    const v1 = parseVersion(a);\n    const v2 = parseVersion(b);\n\n    if (v1.major !== v2.major) {\n        return v1.major > v2.major ? 1 : -1;\n    }\n\n    if (v1.minor !== v2.minor) {\n        return v1.minor > v2.minor ? 1 : -1;\n    }\n\n    if (v1.patch !== v2.patch) {\n        return v1.patch > v2.patch ? 1 : -1;\n    }\n\n    if (v1.prerelease === null && v2.prerelease === null) {\n        return 0;\n    }\n\n    if (v1.prerelease === null) {\n        return 1; // Release version > prerelease version\n    }\n\n    if (v2.prerelease === null) {\n        return -1; // Prerelease version < release version\n    }\n\n    const prerelease1 = v1.prerelease.split('.');\n    const prerelease2 = v2.prerelease.split('.');\n\n    for (let i = 0; i < Math.max(prerelease1.length, prerelease2.length); i++) {\n        if (i >= prerelease1.length) return -1;\n        if (i >= prerelease2.length) return 1;\n\n        const id1 = prerelease1[i];\n        const id2 = prerelease2[i];\n\n        if (id1 === id2) continue;\n\n        const num1 = parseInt(id1, 10);\n        const num2 = parseInt(id2, 10);\n\n        if (!isNaN(num1) && !isNaN(num2)) {\n            if (num1 !== num2) {\n                return num1 > num2 ? 1 : -1;\n            }\n        } else if (!isNaN(num1)) {\n            return -1; // Numeric has lower precedence than alphanumeric\n        } else if (!isNaN(num2)) {\n            return 1;\n        } else {\n            if (id1 > id2) return 1;\n            return -1;\n        }\n    }\n\n    return 0;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-semver",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 25268,
+      "output": "```js\nfunction solve(a, b) {\n  const parse = (v) => {\n    const [ver, ...prereleaseParts] = v.split('-');\n    const [major, minor, patch] = ver.split('.').map(Number);\n    const prerelease = prereleaseParts[0] ? prereleaseParts[0].split('.').map(p => isNaN(p) ? p : Number(p)) : null;\n    return { major, minor, patch, prerelease };\n  };\n\n  const v1 = parse(a);\n  const v2 = parse(b);\n\n  const versions = [\n    [v1.major, v2.major],\n    [v1.minor, v2.minor],\n    [v1.patch, v2.patch]\n  ];\n\n  for (const [aVal, bVal] of versions) {\n    if (aVal < bVal) return -1;\n    if (aVal > bVal) return 1;\n  }\n\n  if (v1.prerelease === null && v2.prerelease === null) return 0;\n  if (v1.prerelease === null) return 1; // release > prerelease\n  if (v2.prerelease === null) return -1;\n\n  const preLen = Math.min(v1.prerelease.length, v2.prerelease.length);\n  for (let i = 0; i < preLen; i++) {\n    const aVal = v1.prerelease[i];\n    const bVal = v2.prerelease[i];\n    \n    const aIsNum = typeof aVal === 'number';\n    const bIsNum = typeof bVal === 'number';\n    \n    if (aIsNum && bIsNum) {\n      if (aVal < bVal) return -1;\n      if (aVal > bVal) return 1;\n    } else if (aIsNum) {\n      return -1; // numeric < alphanumeric\n    } else if (bIsNum) {\n      return 1;\n    } else {\n      if (aVal < bVal) return -1;\n      if (aVal > bVal) return 1;\n    }\n  }\n\n  if (v1.prerelease.length < v2.prerelease.length) return -1;\n  if (v1.prerelease.length > v2.prerelease.length) return 1;\n\n  return 0;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-semver",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 12910,
+      "branchesMs": 12910,
+      "output": "```js\nfunction parseSemver(version) {\n  const match = version.match(/^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([a-zA-Z0-9.]+))?$/);\n  if (!match) {\n    throw new Error(`Invalid semver: ${version}`);\n  }\n  \n  const major = parseInt(match[1], 10);\n  const minor = parseInt(match[2], 10);\n  const patch = parseInt(match[3], 10);\n  const prerelease = match[4] || null;\n  \n  return { major, minor, patch, prerelease };\n}\n\nfunction comparePrerelease(pre1, pre2) {\n  // No prerelease versions are considered higher than versions with prerelease\n  if (!pre1 && !pre2) return 0;\n  if (!pre1) return 1; // version without prerelease is higher\n  if (!pre2) return -1;\n  \n  const parts1 = pre1.split('.');\n  const parts2 = pre2.split('.');\n  \n  const len = Math.max(parts1.length, parts2.length);\n  \n  for (let i = 0; i < len; i++) {\n    const p1 = parts1[i];\n    const p2 = parts2[i];\n    \n    // If one version has fewer identifiers, it's lower\n    if (!p1) return -1;\n    if (!p2) return 1;\n    \n    // Check if identifiers are numeric\n    const p1IsNum = /^\\d+$/.test(p1);\n    const p2IsNum = /^\\d+$/.test(p2);\n    \n    // Numeric identifiers have lower precedence than non-numeric\n    if (p1IsNum && !p2IsNum) return -1;\n    if (!p1IsNum && p2IsNum) return 1;\n    \n    // Both numeric - compare as numbers\n    if (p1IsNum && p2IsNum) {\n      const n1 = parseInt(p1, 10);\n      const n2 = parseInt(p2, 10);\n      if (n1 !== n2) return n1 < n2 ? -1 : 1;\n    } \n    // Both non-numeric - compare as strings\n    else {\n      if (p1 !== p2) return p1 < p2 ? -1 : 1;\n    }\n  }\n  \n  return 0;\n}\n\nfunction solve(a, b) {\n  const v1 = parseSemver(a);\n  const v2 = parseSemver(b);\n  \n  // Compare major\n  if (v1.major !== v2.major) {\n    return v1.major < v2.major ? -1 : 1;\n  }\n  \n  // Compare minor\n  if (v1.minor !== v2.minor) {\n    return v1.minor < v2.minor ? -1 : 1;\n  }\n  \n  // Compare patch\n  if (v1.patch !== v2.patch) {\n    return v1.patch < v2.patch ? -1 : 1;\n  }\n  \n  // Compare prerelease\n  return comparePrerelease(v1.prerelease, v2.prerelease);\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 12859,
+          "dismissed": false,
+          "output": "```js\nfunction parseSemver(version) {\n  const match = version.match(/^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([a-zA-Z0-9.]+))?$/);\n  if (!match) {\n    throw new Error(`Invalid semver: ${version}`);\n  }\n  \n  const major = parseInt(match[1], 10);\n  const minor = parseInt(match[2], 10);\n  const patch = parseInt(match[3], 10);\n  const prerelease = match[4] || null;\n  \n  return { major, minor, patch, prerelease };\n}\n\nfunction comparePrerelease(pre1, pre2) {\n  // No prerelease versions are considered higher than versions with prerelease\n  if (!pre1 && !pre2) return 0;\n  if (!pre1) return 1; // version without prerelease is higher\n  if (!pre2) return -1;\n  \n  const parts1 = pre1.split('.');\n  const parts2 = pre2.split('.');\n  \n  const len = Math.max(parts1.length, parts2.length);\n  \n  for (let i = 0; i < len; i++) {\n    const p1 = parts1[i];\n    const p2 = parts2[i];\n    \n    // If one version has fewer identifiers, it's lower\n    if (!p1) return -1;\n    if (!p2) return 1;\n    \n    // Check if identifiers are numeric\n    const p1IsNum = /^\\d+$/.test(p1);\n    const p2IsNum = /^\\d+$/.test(p2);\n    \n    // Numeric identifiers have lower precedence than non-numeric\n    if (p1IsNum && !p2IsNum) return -1;\n    if (!p1IsNum && p2IsNum) return 1;\n    \n    // Both numeric - compare as numbers\n    if (p1IsNum && p2IsNum) {\n      const n1 = parseInt(p1, 10);\n      const n2 = parseInt(p2, 10);\n      if (n1 !== n2) return n1 < n2 ? -1 : 1;\n    } \n    // Both non-numeric - compare as strings\n    else {\n      if (p1 !== p2) return p1 < p2 ? -1 : 1;\n    }\n  }\n  \n  return 0;\n}\n\nfunction solve(a, b) {\n  const v1 = parseSemver(a);\n  const v2 = parseSemver(b);\n  \n  // Compare major\n  if (v1.major !== v2.major) {\n    return v1.major < v2.major ? -1 : 1;\n  }\n  \n  // Compare minor\n  if (v1.minor !== v2.minor) {\n    return v1.minor < v2.minor ? -1 : 1;\n  }\n  \n  // Compare patch\n  if (v1.patch !== v2.patch) {\n    return v1.patch < v2.patch ? -1 : 1;\n  }\n  \n  // Compare prerelease\n  return comparePrerelease(v1.prerelease, v2.prerelease);\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 6,
+            "total": 6,
+            "detail": "generated tests: 6/6 tests",
+            "sig": "972ef045215cc989"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-expressao",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 16571,
+      "output": "```js\nfunction solve(expr) {\n  const tokens = expr.replace(/\\s+/g, '').split('').filter(t => t !== '');\n  let pos = 0;\n\n  function parseExpression() {\n    return parseAddSub();\n  }\n\n  function parseAddSub() {\n    let left = parseMulDiv();\n    while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) {\n      const op = tokens[pos++];\n      const right = parseMulDiv();\n      left = op === '+' ? left + right : left - right;\n    }\n    return left;\n  }\n\n  function parseMulDiv() {\n    let left = parseUnary();\n    while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) {\n      const op = tokens[pos++];\n      const right = parseUnary();\n      left = op === '*' ? left * right : left / right;\n    }\n    return left;\n  }\n\n  function parseUnary() {\n    if (tokens[pos] === '-') {\n      pos++;\n      return -parseUnary();\n    }\n    if (tokens[pos] === '+') {\n      pos++;\n      return parseUnary();\n    }\n    return parseNumber();\n  }\n\n  function parseNumber() {\n    const start = pos;\n    while (pos < tokens.length && /[0-9.]/.test(tokens[pos])) {\n      pos++;\n    }\n    return Number(tokens.slice(start, pos).join(''));\n  }\n\n  function parsePrimary() {\n    if (tokens[pos] === '(') {\n      pos++; // consume '('\n      const result = parseExpression();\n      pos++; // consume ')'\n      return result;\n    }\n    return parseNumber();\n  }\n\n  // Revisando a estrutura para garantir unário funciona com parênteses\n  function parseTerm() {\n    if (tokens[pos] === '-') {\n      pos++;\n      return -parseTerm();\n    }\n    if (tokens[pos] === '+') {\n      pos++;\n      return parseTerm();\n    }\n    return parsePrimary();\n  }\n\n  function parseFactor() {\n    let left = parseTerm();\n    while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) {\n      const op = tokens[pos++];\n      const right = parseTerm();\n      left = op === '*' ? left * right : left / right;\n    }\n    return left;\n  }\n\n  function parseExpression2() {\n    let left = parseFactor();\n    while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) {\n      const op = tokens[pos++];\n      const right = parseFactor();\n      left = op === '+' ? left + right : left - right;\n    }\n    return left;\n  }\n\n  // Implementação correta com Grammar:\n  // expression = term (('+' | '-') term)*\n  // term = unary ('*' | '/') unary*\n  // unary = '+' unary | '-' unary | primary\n  // primary = number | '(' expression ')'\n\n  pos = 0;\n  return parseExpression2();\n}\n\n// Versão final corrigida:\nfunction solve(expr) {\n  const tokens = expr.replace(/\\s+/g, '').split('').filter(t => t !== '');\n  let pos = 0;\n\n  function parseExpression() {\n    let left = parseTerm();\n    while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) {\n      const op = tokens[pos++];\n      const right = parseTerm();\n      left = op === '+' ? left + right : left - right;\n    }\n    return left;\n  }\n\n  function parseTerm() {\n    let left = parseUnary();\n    while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) {\n      const op = tokens[pos++];\n      const right = parseUnary();\n      left = op === '*' ? left * right : left / right;\n    }\n    return left;\n  }\n\n  function parseUnary() {\n    if (tokens[pos] === '-' || tokens[pos] === '+') {\n      const op = tokens[pos++];\n      const val = parseUnary();\n      return op === '-' ? -val : val;\n    }\n    return parsePrimary();\n  }\n\n  function parsePrimary() {\n    if (tokens[pos] === '(') {\n      pos++;\n      const result = parseExpression();\n      pos++; // consume ')'\n      return result;\n    }\n    const start = pos;\n    while (pos < tokens.length && /[0-9.]/.test(tokens[pos])) {\n      pos++;\n    }\n    return Number(tokens.slice(start, pos).join(''));\n  }\n\n  return parseExpression();\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-expressao",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 20558,
+      "output": "```javascript\nfunction solve(expr) {\n    expr = expr.replace(/\\s+/g, '');\n    let pos = 0;\n\n    function parseExpr() {\n        let left = parseTerm();\n        while (pos < expr.length && (expr[pos] === '+' || expr[pos] === '-')) {\n            const op = expr[pos++];\n            const right = parseTerm();\n            left = op === '+' ? left + right : left - right;\n        }\n        return left;\n    }\n\n    function parseTerm() {\n        let left = parseFactor();\n        while (pos < expr.length && (expr[pos] === '*' || expr[pos] === '/')) {\n            const op = expr[pos++];\n            const right = parseFactor();\n            left = op === '*' ? left * right : left / right;\n        }\n        return left;\n    }\n\n    function parseFactor() {\n        if (pos < expr.length && expr[pos] === '-') {\n            pos++;\n            return -parseFactor();\n        }\n        if (pos < expr.length && expr[pos] === '+') {\n            pos++;\n            return parseFactor();\n        }\n        if (expr[pos] === '(') {\n            pos++;\n            const val = parseExpr();\n            if (expr[pos] === ')') pos++;\n            return val;\n        }\n        let num = '';\n        while (pos < expr.length && /[0-9]/.test(expr[pos])) {\n            num += expr[pos++];\n        }\n        return parseFloat(num);\n    }\n\n    return parseExpr();\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-expressao",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 12362,
+      "output": "```javascript\nfunction solve(expr) {\n  let pos = 0;\n  \n  function skipSpaces() {\n    while (pos < expr.length && expr[pos] === ' ') pos++;\n  }\n  \n  function parseNumber() {\n    skipSpaces();\n    let start = pos;\n    if (expr[pos] === '-' || expr[pos] === '+') pos++;\n    while (pos < expr.length && (expr[pos] >= '0' && expr[pos] <= '9')) pos++;\n    return parseFloat(expr.slice(start, pos));\n  }\n  \n  function parseFactor() {\n    skipSpaces();\n    \n    if (expr[pos] === '-') {\n      pos++;\n      return -parseFactor();\n    }\n    \n    if (expr[pos] === '+') {\n      pos++;\n      return parseFactor();\n    }\n    \n    if (expr[pos] === '(') {\n      pos++;\n      const result = parseExpression();\n      skipSpaces();\n      if (expr[pos] === ')') pos++;\n      return result;\n    }\n    \n    return parseNumber();\n  }\n  \n  function parseTerm() {\n    let left = parseFactor();\n    \n    while (true) {\n      skipSpaces();\n      if (pos < expr.length && expr[pos] === '*') {\n        pos++;\n        left *= parseFactor();\n      } else if (pos < expr.length && expr[pos] === '/') {\n        pos++;\n        left /= parseFactor();\n      } else {\n        break;\n      }\n    }\n    \n    return left;\n  }\n  \n  function parseExpression() {\n    let left = parseTerm();\n    \n    while (true) {\n      skipSpaces();\n      if (pos < expr.length && expr[pos] === '+') {\n        pos++;\n        left += parseTerm();\n      } else if (pos < expr.length && expr[pos] === '-') {\n        pos++;\n        left -= parseTerm();\n      } else {\n        break;\n      }\n    }\n    \n    return left;\n  }\n  \n  const result = parseExpression();\n  skipSpaces();\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-expressao",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 28295,
+      "output": "```javascript\nfunction solve(expr) {\n  let i = 0;\n  const len = expr.length;\n\n  function skipSpaces() {\n    while (i < len && /\\s/.test(expr[i])) i++;\n  }\n\n  function parseNumber() {\n    skipSpaces();\n    let start = i;\n    let isNegative = false;\n\n    if (expr[i] === '-') {\n      isNegative = true;\n      i++;\n    }\n\n    if (i >= len || !/\\d/.test(expr[i])) {\n      throw new Error('Invalid number');\n    }\n\n    while (i < len && /\\d/.test(expr[i])) i++;\n\n    // Check for decimal part\n    if (expr[i] === '.') {\n      i++;\n      while (i < len && /\\d/.test(expr[i])) i++;\n    }\n\n    const num = parseFloat(expr.slice(start, i));\n    return isNegative ? -num : num;\n  }\n\n  function parseFactor() {\n    skipSpaces();\n\n    if (i >= len) throw new Error('Unexpected end of expression');\n\n    // Handle unary minus\n    if (expr[i] === '-') {\n      i++;\n      const val = parseFactor();\n      return -val;\n    }\n\n    // Handle unary plus\n    if (expr[i] === '+') {\n      i++;\n      return parseFactor();\n    }\n\n    skipSpaces();\n\n    if (expr[i] === '(') {\n      i++; // skip '('\n      const val = parseExpression();\n      skipSpaces();\n      if (i >= len || expr[i] !== ')') {\n        throw new Error('Missing closing parenthesis');\n      }\n      i++; // skip ')'\n      return val;\n    }\n\n    return parseNumber();\n  }\n\n  function parseTerm() {\n    let left = parseFactor();\n\n    while (true) {\n      skipSpaces();\n      if (i >= len) break;\n\n      const op = expr[i];\n      if (op !== '*' && op !== '/') break;\n\n      i++;\n      const right = parseFactor();\n\n      if (op === '*') {\n        left = left * right;\n      } else {\n        if (right === 0) throw new Error('Division by zero');\n        left = left / right;\n      }\n    }\n\n    return left;\n  }\n\n  function parseExpression() {\n    let left = parseTerm();\n\n    while (true) {\n      skipSpaces();\n      if (i >= len) break;\n\n      const op = expr[i];\n      if (op !== '+' && op !== '-') break;\n\n      i++;\n      const right = parseTerm();\n\n      if (op === '+') {\n        left = left + right;\n      } else {\n        left = left - right;\n      }\n    }\n\n    return left;\n  }\n\n  const result = parseExpression();\n  skipSpaces();\n\n  if (i < len) {\n    throw new Error('Unexpected characters in expression');\n  }\n\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-expressao",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 19284,
+      "output": "```js\nfunction solve(expr) {\n  const tokens = expr.match(/\\d+(?:\\.\\d+)?|[+\\-*/()]|\\S+/g);\n  if (!tokens) return NaN;\n\n  let pos = 0;\n\n  function parseNumber() {\n    const token = tokens[pos++];\n    const num = parseFloat(token);\n    return isNaN(num) ? token : num;\n  }\n\n  function peek() {\n    return tokens[pos];\n  }\n\n  function parseExpr() {\n    let left = parseTerm();\n    while (peek() === \"+\" || peek() === \"-\") {\n      const op = tokens[pos++];\n      const right = parseTerm();\n      if (op === \"+\") left = left + right;\n      else left = left - right;\n    }\n    return left;\n  }\n\n  function parseTerm() {\n    let left = parseFactor();\n    while (peek() === \"*\" || peek() === \"/\") {\n      const op = tokens[pos++];\n      const right = parseFactor();\n      if (op === \"*\") left = left * right;\n      else left = left / right;\n    }\n    return left;\n  }\n\n  function parseFactor() {\n    const token = peek();\n    if (!token) return NaN;\n\n    if (token === \"(\") {\n      pos++;\n      const result = parseExpr();\n      if (tokens[pos++] !== \")\") throw new Error(\"Expected closing parenthesis\");\n      return result;\n    }\n\n    if (token === \"-\") {\n      pos++;\n      return -parseFactor();\n    }\n\n    if (token === \"+\") {\n      pos++;\n      return parseFactor();\n    }\n\n    return parseNumber();\n  }\n\n  return parseExpr();\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-expressao",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 29643,
+      "branchesMs": 29643,
+      "output": "```js\nfunction solve(expr) {\n  let pos = 0;\n  const tokens = [];\n\n  // Tokenizer\n  while (pos < expr.length) {\n    const ch = expr[pos];\n    if (ch === ' ' || ch === '\\t' || ch === '\\n' || ch === '\\r') {\n      pos++;\n      continue;\n    }\n    if (ch === '+' || ch === '-' || ch === '*' || ch === '/' || ch === '(' || ch === ')') {\n      tokens.push({ type: 'OP', value: ch });\n      pos++;\n      continue;\n    }\n    if (/[0-9]/.test(ch)) {\n      let numStr = '';\n      while (pos < expr.length && /[0-9]/.test(expr[pos])) {\n        numStr += expr[pos];\n        pos++;\n      }\n      tokens.push({ type: 'NUM', value: parseInt(numStr, 10) });\n      continue;\n    }\n    throw new Error('Caracter inválido: ' + ch);\n  }\n\n  let idx = 0;\n\n  function parseExpr() {\n    return parseAddSub();\n  }\n\n  function parseAddSub() {\n    let left = parseMulDiv();\n    while (idx < tokens.length && tokens[idx].value === '+') {\n      idx++;\n      const right = parseMulDiv();\n      left = left + right;\n    }\n    while (idx < tokens.length && tokens[idx].value === '-') {\n      idx++;\n      const right = parseMulDiv();\n      left = left - right;\n    }\n    return left;\n  }\n\n  function parseMulDiv() {\n    let left = parseUnary();\n    while (idx < tokens.length && tokens[idx].value === '*') {\n      idx++;\n      const right = parseUnary();\n      left = left * right;\n    }\n    while (idx < tokens.length && tokens[idx].value === '/') {\n      idx++;\n      const right = parseUnary();\n      left = left / right;\n    }\n    return left;\n  }\n\n  function parseUnary() {\n    if (idx < tokens.length && tokens[idx].value === '-') {\n      idx++;\n      return -parseUnary();\n    }\n    if (idx < tokens.length && tokens[idx].value === '+') {\n      idx++;\n      return parseUnary();\n    }\n    return parseAtom();\n  }\n\n  function parseAtom() {\n    if (idx >= tokens.length) throw new Error('Expressão incompleta');\n    if (tokens[idx].type === 'NUM') {\n      return tokens[idx++].value;\n    }\n    if (tokens[idx].value === '(') {\n      idx++;\n      const val = parseExpr();\n      if (idx >= tokens.length || tokens[idx].value !== ')') {\n        throw new Error('Parênteses desbalanceados');\n      }\n      idx++;\n      return val;\n    }\n    throw new Error('Token inesperado: ' + tokens[idx].value);\n  }\n\n  const result = parseExpr();\n  if (idx < tokens.length) {\n    throw new Error('Expressão incompleta');\n  }\n  return result;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "behavior",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 13503,
+          "dismissed": false,
+          "output": "```js\nfunction solve(expr) {\n  let pos = 0;\n  const tokens = [];\n\n  // Tokenizer\n  while (pos < expr.length) {\n    const ch = expr[pos];\n    if (ch === ' ' || ch === '\\t' || ch === '\\n' || ch === '\\r') {\n      pos++;\n      continue;\n    }\n    if (ch === '+' || ch === '-' || ch === '*' || ch === '/' || ch === '(' || ch === ')') {\n      tokens.push({ type: 'OP', value: ch });\n      pos++;\n      continue;\n    }\n    if (/[0-9]/.test(ch)) {\n      let numStr = '';\n      while (pos < expr.length && /[0-9]/.test(expr[pos])) {\n        numStr += expr[pos];\n        pos++;\n      }\n      tokens.push({ type: 'NUM', value: parseInt(numStr, 10) });\n      continue;\n    }\n    throw new Error('Caracter inválido: ' + ch);\n  }\n\n  let idx = 0;\n\n  function parseExpr() {\n    return parseAddSub();\n  }\n\n  function parseAddSub() {\n    let left = parseMulDiv();\n    while (idx < tokens.length && tokens[idx].value === '+') {\n      idx++;\n      const right = parseMulDiv();\n      left = left + right;\n    }\n    while (idx < tokens.length && tokens[idx].value === '-') {\n      idx++;\n      const right = parseMulDiv();\n      left = left - right;\n    }\n    return left;\n  }\n\n  function parseMulDiv() {\n    let left = parseUnary();\n    while (idx < tokens.length && tokens[idx].value === '*') {\n      idx++;\n      const right = parseUnary();\n      left = left * right;\n    }\n    while (idx < tokens.length && tokens[idx].value === '/') {\n      idx++;\n      const right = parseUnary();\n      left = left / right;\n    }\n    return left;\n  }\n\n  function parseUnary() {\n    if (idx < tokens.length && tokens[idx].value === '-') {\n      idx++;\n      return -parseUnary();\n    }\n    if (idx < tokens.length && tokens[idx].value === '+') {\n      idx++;\n      return parseUnary();\n    }\n    return parseAtom();\n  }\n\n  function parseAtom() {\n    if (idx >= tokens.length) throw new Error('Expressão incompleta');\n    if (tokens[idx].type === 'NUM') {\n      return tokens[idx++].value;\n    }\n    if (tokens[idx].value === '(') {\n      idx++;\n      const val = parseExpr();\n      if (idx >= tokens.length || tokens[idx].value !== ')') {\n        throw new Error('Parênteses desbalanceados');\n      }\n      idx++;\n      return val;\n    }\n    throw new Error('Token inesperado: ' + tokens[idx].value);\n  }\n\n  const result = parseExpr();\n  if (idx < tokens.length) {\n    throw new Error('Expressão incompleta');\n  }\n  return result;\n}\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "sig": "35bcac46416aed12",
+            "detail": "no generated tests; behavior compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 16328,
+          "dismissed": false,
+          "output": "```javascript\nfunction solve(expr) {\n    const tokens = expr.trim().replace(/\\s+/g, '').match(/\\d+|\\+|\\-|\\*|\\/|\\(|\\)/) || [];\n    let pos = 0;\n    \n    function peek() { return tokens[pos]; }\n    function consume() { return tokens[pos++]; }\n    \n    function parseNumber() {\n        const token = consume();\n        return parseInt(token);\n    }\n    \n    function parseFactor() {\n        if (peek() === '(') {\n            consume(); // consume '('\n            const result = parseExpression();\n            consume(); // consume ')'\n            return result;\n        }\n        \n        // Check for unary minus\n        if (peek() === '-') {\n            consume();\n            return -parseFactor();\n        }\n        \n        return parseNumber();\n    }\n    \n    function parseTerm() {\n        let left = parseFactor();\n        \n        while (peek() === '*' || peek() === '/') {\n            const op = consume();\n            const right = parseFactor();\n            if (op === '*') {\n                left = left * right;\n            } else {\n                left = left / right;\n            }\n        }\n        \n        return left;\n    }\n    \n    function parseExpression() {\n        let left = parseTerm();\n        \n        while (peek() === '+' || peek() === '-') {\n            const op = consume();\n            const right = parseTerm();\n            if (op === '+') {\n                left = left + right;\n            } else {\n                left = left - right;\n            }\n        }\n        \n        return left;\n    }\n    \n    return parseExpression();\n}\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "sig": "a22e69bce11fb638",
+            "detail": "no generated tests; behavior compared"
+          },
+          "pass": false
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 14371,
+          "dismissed": false,
+          "output": "```javascript\nfunction solve(expr) {\n  let pos = 0;\n  const len = expr.length;\n\n  const skipSpaces = () => {\n    while (pos < len && /\\s/.test(expr[pos])) pos++;\n  };\n\n  const parseNumber = () => {\n    skipSpaces();\n    let start = pos;\n    if (expr[pos] === '-') pos++;\n    while (pos < len && /[0-9]/.test(expr[pos])) pos++;\n    if (start === pos) throw new Error(\"Expected number\");\n    return Number(expr.slice(start, pos));\n  };\n\n  const parseExpr = () => {\n    skipSpaces();\n    return parseAddSub();\n  };\n\n  const parseAddSub = () => {\n    let left = parseMulDiv();\n    while (true) {\n      skipSpaces();\n      if (pos < len && expr[pos] === '+') {\n        pos++;\n        const right = parseMulDiv();\n        left = left + right;\n      } else if (pos < len && expr[pos] === '-') {\n        pos++;\n        const right = parseMulDiv();\n        left = left - right;\n      } else {\n        break;\n      }\n    }\n    return left;\n  };\n\n  const parseMulDiv = () => {\n    let left = parseUnary();\n    while (true) {\n      skipSpaces();\n      if (pos < len && expr[pos] === '*') {\n        pos++;\n        const right = parseUnary();\n        left = left * right;\n      } else if (pos < len && expr[pos] === '/') {\n        pos++;\n        const right = parseUnary();\n        if (right === 0) throw new Error(\"Division by zero\");\n        left = left / right;\n      } else {\n        break;\n      }\n    }\n    return left;\n  };\n\n  const parseUnary = () => {\n    skipSpaces();\n    if (pos < len && expr[pos] === '-') {\n      pos++;\n      return -parseUnary();\n    } else {\n      return parsePrimary();\n    }\n  };\n\n  const parsePrimary = () => {\n    skipSpaces();\n    if (pos < len && expr[pos] === '(') {\n      pos++;\n      const result = parseExpr();\n      skipSpaces();\n      if (pos >= len || expr[pos] !== ')') throw new Error(\"Expected ')'\");\n      pos++;\n      return result;\n    } else {\n      return parseNumber();\n    }\n  };\n\n  const result = parseExpr();\n  skipSpaces();\n  if (pos !== len) throw new Error(\"Unexpected characters\");\n  return result;\n}\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "sig": "35bcac46416aed12",
+            "detail": "no generated tests; behavior compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 10139,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-intervalos",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 8778,
+      "output": "```js\nfunction solve(intervalos) {\n  if (!intervalos || intervalos.length === 0) return [];\n\n  // Ordenar por início\n  intervalos.sort((a, b) => a[0] - b[0]);\n\n  const mesclados = [intervalos[0]];\n\n  for (let i = 1; i < intervalos.length; i++) {\n    const [inicio, fim] = intervalos[i];\n    const [ultInicio, ultFim] = mesclados[mesclados.length - 1];\n\n    // Se o início atual for <= fim anterior, há sobreposição ou contato\n    if (inicio <= ultFim) {\n      // Mesclar: atualizar o fim para o máximo\n      mesclados[mesclados.length - 1] = [ultInicio, Math.max(ultFim, fim)];\n    } else {\n      // Não há sobreposição: adicionar novo intervalo\n      mesclados.push([inicio, fim]);\n    }\n  }\n\n  return mesclados;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-intervalos",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 5559,
+      "output": "```js\nfunction solve(intervalos) {\n  if (intervalos.length === 0) return [];\n  \n  intervalos.sort((a, b) => a[0] - b[0]);\n  const mesclados = [intervalos[0]];\n  \n  for (let i = 1; i < intervalos.length; i++) {\n    const atual = intervalos[i];\n    const ultimo = mesclados[mesclados.length - 1];\n    \n    if (atual[0] <= ultimo[1]) {\n      ultimo[1] = Math.max(ultimo[1], atual[1]);\n    } else {\n      mesclados.push(atual);\n    }\n  }\n  \n  return mesclados;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-intervalos",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 8988,
+      "output": "```js\nfunction solve(intervalos) {\n  if (intervalos.length === 0) return [];\n\n  const sorted = intervalos.sort((a, b) => a[0] - b[0]);\n  const result = [sorted[0]];\n\n  for (let i = 1; i < sorted.length; i++) {\n    const current = sorted[i];\n    const last = result[result.length - 1];\n\n    if (current[0] <= last[1]) {\n      last[1] = Math.max(last[1], current[1]);\n    } else {\n      result.push(current);\n    }\n  }\n\n  return result;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-intervalos",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 8612,
+      "output": "```js\nfunction solve(intervalos) {\n  if (!intervalos || intervalos.length <= 1) return intervalos || [];\n\n  // Ordenar intervalos pelo início\n  intervalos.sort((a, b) => a[0] - b[0]);\n\n  const mesclados = [intervalos[0].slice()];\n\n  for (let i = 1; i < intervalos.length; i++) {\n    const atual = intervalos[i];\n    const ultimo = mesclados[mesclados.length - 1];\n\n    if (atual[0] <= ultimo[1]) {\n      // Mesclar: expandir o fim do último intervalo se necessário\n      ultimo[1] = Math.max(ultimo[1], atual[1]);\n    } else {\n      // Não se sobrepõe ou toca, adiciona novo intervalo\n      mesclados.push(atual.slice());\n    }\n  }\n\n  return mesclados;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-intervalos",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 20740,
+      "output": "```js\nfunction solve(intervalos) {\n  if (!intervalos.length) return [];\n  \n  const sorted = intervalos.sort((a, b) => a[0] - b[0]);\n  const resultado = [sorted[0]];\n  \n  for (let i = 1; i < sorted.length; i++) {\n    const atual = sorted[i];\n    const last = resultado[resultado.length - 1];\n    \n    if (atual[0] <= last[1]) {\n      last[1] = Math.max(last[1], atual[1]);\n    } else {\n      resultado.push(atual);\n    }\n  }\n  \n  return resultado;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-intervalos",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 7834,
+      "branchesMs": 7834,
+      "output": "```js\nfunction solve(intervalos) {\n  if (intervalos.length === 0) return [];\n  \n  const ordenados = intervalos.sort((a, b) => a[0] - b[0]);\n  const mesclados = [ordenados[0]];\n  \n  for (let i = 1; i < ordenados.length; i++) {\n    const [inicioAtual, fimAtual] = ordenados[i];\n    const [inicioUltimo, fimUltimo] = mesclados[mesclados.length - 1];\n    \n    if (inicioAtual <= fimUltimo) {\n      mesclados[mesclados.length - 1] = [inicioUltimo, Math.max(fimUltimo, fimAtual)];\n    } else {\n      mesclados.push([inicioAtual, fimAtual]);\n    }\n  }\n  \n  return mesclados;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 7783,
+          "dismissed": false,
+          "output": "```js\nfunction solve(intervalos) {\n  if (intervalos.length === 0) return [];\n  \n  const ordenados = intervalos.sort((a, b) => a[0] - b[0]);\n  const mesclados = [ordenados[0]];\n  \n  for (let i = 1; i < ordenados.length; i++) {\n    const [inicioAtual, fimAtual] = ordenados[i];\n    const [inicioUltimo, fimUltimo] = mesclados[mesclados.length - 1];\n    \n    if (inicioAtual <= fimUltimo) {\n      mesclados[mesclados.length - 1] = [inicioUltimo, Math.max(fimUltimo, fimAtual)];\n    } else {\n      mesclados.push([inicioAtual, fimAtual]);\n    }\n  }\n  \n  return mesclados;\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 3,
+            "total": 3,
+            "detail": "generated tests: 3/3 tests",
+            "sig": "225b9c0cae3c8d08"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-atoi",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 9016,
+      "output": "```js\nfunction solve(s) {\n  const INT_MAX = 2147483647;\n  const INT_MIN = -2147483648;\n\n  // Remove espaços em branco iniciais\n  let i = 0;\n  while (i < s.length && s[i] === ' ') {\n    i++;\n  }\n\n  // Se chegou ao fim sem encontrar nada, retorna 0\n  if (i === s.length) return 0;\n\n  let sign = 1;\n  \n  // Verifica sinal\n  if (s[i] === '+') {\n    i++;\n  } else if (s[i] === '-') {\n    sign = -1;\n    i++;\n  }\n\n  // Lê dígitos\n  let num = 0;\n  while (i < s.length) {\n    const digit = s[i];\n    \n    // Se não é dígito, para\n    if (digit < '0' || digit > '9') {\n      break;\n    }\n    \n    num = num * 10 + (digit.charCodeAt(0) - '0'.charCodeAt(0));\n    \n    // Verifica overflow antes de continuar\n    if (num > INT_MAX) {\n      return sign === 1 ? INT_MAX : INT_MIN;\n    }\n    \n    i++;\n  }\n\n  return num * sign;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-atoi",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 6900,
+      "output": "```javascript\nfunction solve(s) {\n  const MIN = -2147483648;  // -2^31\n  const MAX = 2147483647;   // 2^31 - 1\n  \n  // Ignore leading whitespace\n  let i = 0;\n  while (i < s.length && s[i] === ' ') {\n    i++;\n  }\n  \n  // Handle sign\n  let sign = 1;\n  if (i < s.length) {\n    if (s[i] === '-') {\n      sign = -1;\n      i++;\n    } else if (s[i] === '+') {\n      i++;\n    }\n  }\n  \n  // Read digits\n  let num = 0;\n  while (i < s.length) {\n    const digit = s[i];\n    if (digit < '0' || digit > '9') {\n      break;\n    }\n    num = num * 10 + (digit.charCodeAt(0) - 48);\n    \n    // Clamp before overflow\n    if (sign === 1 && num > MAX) {\n      return MAX;\n    }\n    if (sign === -1 && num > MAX + 1) {\n      return MIN;\n    }\n    i++;\n  }\n  \n  return sign * num;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-atoi",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 10152,
+      "output": "```js\nfunction solve(s) {\n  let trimmed = s.trim();\n  if (trimmed.length === 0) return 0;\n\n  let index = 0;\n  let sign = 1;\n\n  if (trimmed[index] === '+') {\n    index++;\n  } else if (trimmed[index] === '-') {\n    sign = -1;\n    index++;\n  }\n\n  let result = 0;\n  const INT_MAX = 2 ** 31 - 1;\n  const INT_MIN = -(2 ** 31);\n\n  while (index < trimmed.length) {\n    const digit = trimmed[index];\n    if (digit < '0' || digit > '9') break;\n\n    // Check for overflow before it happens\n    if (result > INT_MAX / 10 || (result === INT_MAX / 10 && parseInt(digit) > 7)) {\n      return sign === 1 ? INT_MAX : INT_MIN;\n    }\n\n    result = result * 10 + parseInt(digit);\n    index++;\n  }\n\n  result *= sign;\n  return result;\n}\n```",
+      "pass": false,
+      "passed": 7,
+      "total": 8,
+      "detail": "7/8 tests"
+    },
+    {
+      "taskId": "hard-atoi",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 14063,
+      "output": "```js\nfunction solve(s) {\n  s = s.trim();\n  if (!s.length) return 0;\n\n  let i = 0;\n  let sign = 1;\n\n  if (s[i] === '+' || s[i] === '-') {\n    if (s[i] === '-') sign = -1;\n    i++;\n  }\n\n  let num = 0;\n  const INT_MAX = 2 ** 31 - 1;\n  const INT_MIN = -(2 ** 31);\n\n  while (i < s.length) {\n    const c = s[i];\n    const digit = c.charCodeAt(0) - 48;\n    if (digit < 0 || digit > 9) break;\n\n    // Check for overflow before it happens\n    if (\n      num > INT_MAX / 10 ||\n      (num === INT_MAX / 10 && digit > (INT_MAX % 10))\n    ) {\n      return sign === 1 ? INT_MAX : INT_MIN;\n    }\n\n    num = num * 10 + digit;\n    i++;\n  }\n\n  return sign * num;\n}\n```",
+      "pass": false,
+      "passed": 7,
+      "total": 8,
+      "detail": "7/8 tests"
+    },
+    {
+      "taskId": "hard-atoi",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 18388,
+      "output": "```js\nfunction solve(s) {\n    const trimmed = s.trim();\n    if (trimmed.length === 0) return 0;\n    \n    let i = 0;\n    let sign = 1;\n    \n    // Verifica sinal\n    if (trimmed[i] === '+' || trimmed[i] === '-') {\n        sign = trimmed[i] === '-' ? -1 : 1;\n        i++;\n    }\n    \n    // Lê dígitos\n    let num = 0;\n    while (i < trimmed.length) {\n        const digit = trimmed[i];\n        if (digit >= '0' && digit <= '9') {\n            num = num * 10 + parseInt(digit, 10);\n            i++;\n        } else {\n            break;\n        }\n    }\n    \n    // Aplica sinal\n    num *= sign;\n    \n    // Limita a 32 bits com sinal\n    const INT_MIN = -2147483648;\n    const INT_MAX = 2147483647;\n    \n    if (num < INT_MIN) return INT_MIN;\n    if (num > INT_MAX) return INT_MAX;\n    \n    return num;\n}\n```",
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-atoi",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 8369,
+      "branchesMs": 8369,
+      "output": "```js\nfunction solve(s) {\n    s = s.trim();\n    if (s.length === 0) return 0;\n    \n    let i = 0;\n    let sign = 1;\n    \n    if (s[i] === '+' || s[i] === '-') {\n        if (s[i] === '-') sign = -1;\n        i++;\n    }\n    \n    let result = 0;\n    const INT_MAX = 2 ** 31 - 1;\n    const INT_MIN = -(2 ** 31);\n    \n    while (i < s.length && s[i] >= '0' && s[i] <= '9') {\n        const digit = parseInt(s[i], 10);\n        \n        // Check for overflow before multiplying\n        if (result > INT_MAX / 10 || (result === INT_MAX / 10 && digit > 7)) {\n            return sign === 1 ? INT_MAX : INT_MIN;\n        }\n        \n        result = result * 10 + digit;\n        i++;\n    }\n    \n    result *= sign;\n    \n    if (result < INT_MIN) return INT_MIN;\n    if (result > INT_MAX) return INT_MAX;\n    \n    return result;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 8317,
+          "dismissed": false,
+          "output": "```js\nfunction solve(s) {\n    s = s.trim();\n    if (s.length === 0) return 0;\n    \n    let i = 0;\n    let sign = 1;\n    \n    if (s[i] === '+' || s[i] === '-') {\n        if (s[i] === '-') sign = -1;\n        i++;\n    }\n    \n    let result = 0;\n    const INT_MAX = 2 ** 31 - 1;\n    const INT_MIN = -(2 ** 31);\n    \n    while (i < s.length && s[i] >= '0' && s[i] <= '9') {\n        const digit = parseInt(s[i], 10);\n        \n        // Check for overflow before multiplying\n        if (result > INT_MAX / 10 || (result === INT_MAX / 10 && digit > 7)) {\n            return sign === 1 ? INT_MAX : INT_MIN;\n        }\n        \n        result = result * 10 + digit;\n        i++;\n    }\n    \n    result *= sign;\n    \n    if (result < INT_MIN) return INT_MIN;\n    if (result > INT_MAX) return INT_MAX;\n    \n    return result;\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 5,
+            "total": 5,
+            "detail": "generated tests: 5/5 tests",
+            "sig": "4be451152e7d2094"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "detail": "8/8 tests"
+    },
+    {
+      "taskId": "hard-popcount",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6712,
+      "output": "```js\nfunction solve(n) {\n  let count = 0;\n  const mask = 0xFFFFFFFF;\n  \n  // Converte para unsigned 32-bit\n  let unsigned = n >>> 0;\n  \n  // Conta bits 1\n  while (unsigned !== 0) {\n    count += unsigned & 1;\n    unsigned = unsigned >>> 1;\n  }\n  \n  return count;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-popcount",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 8323,
+      "output": "```javascript\nfunction solve(n) {\n    n = n >>> 0;\n    let count = 0;\n    while (n !== 0) {\n        count++;\n        n = n & (n - 1);\n    }\n    return count;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-popcount",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7594,
+      "output": "```js\nfunction solve(n) {\n    if (n >= 0) {\n        return n.toString(2).split('').filter(b => b === '1').length;\n    } else {\n        const unsigned = n >>> 0;\n        return unsigned.toString(2).split('').filter(b => b === '1').length;\n    }\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-popcount",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7081,
+      "output": "```js\nfunction solve(n) {\n  // Convert to unsigned 32-bit to handle two's complement correctly\n  let unsigned = n >>> 0;\n  let count = 0;\n  \n  // Brian Kernighan's algorithm: count bits until unsigned becomes 0\n  while (unsigned !== 0) {\n    count++;\n    unsigned &= (unsigned - 1);\n  }\n  \n  return count;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-popcount",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15172,
+      "output": "```js\nfunction solve(n) {\n  return (n >>> 0).toString(2).split('1').length - 1;\n}\n```",
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-popcount",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 6910,
+      "branchesMs": 6910,
+      "output": "```js\nfunction solve(n) {\n  // Força a interpretação de n como int32 e depois conta bits 1\n  const num = n >>> 0; // converte para unsigned 32-bit\n  let count = 0;\n  let temp = num;\n  \n  // Algoritmo de Brian Kernighan para contar bits 1\n  while (temp !== 0) {\n    temp &= (temp - 1);\n    count++;\n  }\n  \n  return count;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6857,
+          "dismissed": false,
+          "output": "```js\nfunction solve(n) {\n  // Força a interpretação de n como int32 e depois conta bits 1\n  const num = n >>> 0; // converte para unsigned 32-bit\n  let count = 0;\n  let temp = num;\n  \n  // Algoritmo de Brian Kernighan para contar bits 1\n  while (temp !== 0) {\n    temp &= (temp - 1);\n    count++;\n  }\n  \n  return count;\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 6,
+            "total": 6,
+            "detail": "generated tests: 6/6 tests",
+            "sig": "56e1b26c83937710"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 6,
+      "total": 6,
+      "detail": "6/6 tests"
+    },
+    {
+      "taskId": "hard-ordem-natural",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 8519,
+      "output": "```js\nfunction solve(lista) {\n  const naturalCompare = (a, b) => {\n    const regex = /(\\d+)|(\\D+)/g;\n    let matchA, matchB;\n    \n    while ((matchA = regex.exec(a)) && (matchB = regex.exec(b))) {\n      const partA = matchA[0];\n      const partB = matchB[0];\n      \n      const aIsDigit = /^\\d+$/.test(partA);\n      const bIsDigit = /^\\d+$/.test(partB);\n      \n      if (aIsDigit && bIsDigit) {\n        const numA = parseInt(partA, 10);\n        const numB = parseInt(partB, 10);\n        if (numA !== numB) return numA - numB;\n      } else if (!aIsDigit && !bIsDigit) {\n        if (partA !== partB) return partA.localeCompare(partB);\n      } else {\n        // Número vem antes de texto\n        if (aIsDigit) return -1;\n        if (bIsDigit) return 1;\n      }\n    }\n    \n    return a.length - b.length;\n  };\n  \n  return [...lista].sort(naturalCompare);\n}\n```",
+      "pass": false,
+      "passed": 0,
+      "total": 4,
+      "detail": "0/4 tests"
+    },
+    {
+      "taskId": "hard-ordem-natural",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 12540,
+      "output": "```javascript\nfunction solve(lista) {\n    return [...lista].sort((a, b) => {\n        const tokenize = (str) => {\n            const tokens = [];\n            let match;\n            const regex = /(\\d+)|(\\D+)/g;\n            while ((match = regex.exec(str)) !== null) {\n                tokens.push(match[1] || match[2]);\n            }\n            return tokens;\n        };\n        \n        const tokensA = tokenize(a);\n        const tokensB = tokenize(b);\n        const len = Math.max(tokensA.length, tokensB.length);\n        \n        for (let i = 0; i < len; i++) {\n            const tokenA = tokensA[i] || '';\n            const tokenB = tokensB[i] || '';\n            \n            const isNumA = /\\d/.test(tokenA);\n            const isNumB = /\\d/.test(tokenB);\n            \n            if (isNumA && isNumB) {\n                const numA = parseInt(tokenA, 10);\n                const numB = parseInt(tokenB, 10);\n                if (numA !== numB) return numA - numB;\n            } else {\n                const cmp = tokenA.localeCompare(tokenB, 'pt-BR');\n                if (cmp !== 0) return cmp;\n            }\n        }\n        \n        return tokensA.length - tokensB.length;\n    });\n}\n```",
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-ordem-natural",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 10011,
+      "output": "```js\nfunction solve(lista) {\n  const naturalCompare = (a, b) => {\n    const regex = /(\\d+)|(\\D+)/g;\n    let matchA, matchB;\n    \n    while ((matchA = regex.exec(a)) && (matchB = regex.exec(b))) {\n      const [segA, numsA, charsA] = matchA;\n      const [segB, numsB, charsB] = matchB;\n      \n      // Se ambos são números, comparam numericamente\n      if (numsA && numsB) {\n        const numA = parseInt(numsA, 10);\n        const numB = parseInt(numsB, 10);\n        if (numA !== numB) return numA - numB;\n      } \n      // Se ambos são texto, comparam lexicograficamente\n      else if (charsA && charsB) {\n        if (charsA !== charsB) return charsA < charsB ? -1 : 1;\n      }\n      // Um é número, outro é texto - números vêm antes\n      else if (numsA) return -1;\n      else if (numsB) return 1;\n    }\n    \n    // Se um prefixou o outro, o menor vem primeiro\n    return a.length - b.length;\n  };\n  \n  return [...lista].sort(naturalCompare);\n}\n```",
+      "pass": false,
+      "passed": 0,
+      "total": 4,
+      "detail": "0/4 tests"
+    },
+    {
+      "taskId": "hard-ordem-natural",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 9430,
+      "output": "```javascript\nfunction solve(lista) {\n  return [...lista].sort((a, b) => {\n    const regex = /(\\d+)|([^\\d]+)/g;\n    let i = 0, j = 0;\n    while (i < a.length || j < b.length) {\n      const charA = a[i];\n      const charB = b[j];\n      const isDigitA = !isNaN(charA) && charA !== '';\n      const isDigitB = !isNaN(charB) && charB !== '';\n      if (isDigitA && isDigitB) {\n        const matchA = a.slice(i).match(/^\\d+/)?.[0] || '';\n        const matchB = b.slice(j).match(/^\\d+/)?.[0] || '';\n        const numA = parseInt(matchA, 10);\n        const numB = parseInt(matchB, 10);\n        if (numA !== numB) return numA - numB;\n        i += matchA.length;\n        j += matchB.length;\n      } else if (isDigitA) {\n        return -1; // números vêm antes de letras\n      } else if (isDigitB) {\n        return 1;\n      } else {\n        if (charA < charB) return -1;\n        if (charA > charB) return 1;\n        i++;\n        j++;\n      }\n    }\n    return 0;\n  });\n}\n```",
+      "pass": false,
+      "passed": 3,
+      "total": 4,
+      "detail": "3/4 tests"
+    },
+    {
+      "taskId": "hard-ordem-natural",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 17742,
+      "output": "```js\nfunction solve(lista) {\n  const naturalSort = (a, b) => {\n    const re = /(\\d+)|(\\D+)/g;\n    let matchA, matchB;\n    while ((matchA = re.exec(a)) && (matchB = re.exec(b))) {\n      const partA = matchA[0];\n      const partB = matchB[0];\n      if (matchA[1] && matchB[1]) {\n        // Ambos são dígitos: comparar como números\n        const numA = parseInt(partA, 10);\n        const numB = parseInt(partB, 10);\n        if (numA !== numB) return numA - numB;\n      } else if (matchA[2] && matchB[2]) {\n        // Ambos são texto: comparar caractere a caractere\n        if (partA !== partB) return partA.localeCompare(partB);\n      } else {\n        // Um é dígito, outro é texto: dígito vem antes\n        return matchA[1] ? -1 : 1;\n      }\n    }\n    return a.length - b.length;\n  };\n  \n  return [...lista].sort(naturalSort);\n}\n```",
+      "pass": false,
+      "passed": 0,
+      "total": 4,
+      "detail": "0/4 tests"
+    },
+    {
+      "taskId": "hard-ordem-natural",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 10282,
+      "branchesMs": 10282,
+      "output": "```js\nfunction solve(lista) {\n  return lista.slice().sort((a, b) => {\n    const partsA = a.split(/(\\d+)/);\n    const partsB = b.split(/(\\d+)/);\n    \n    for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {\n      const partA = partsA[i];\n      const partB = partsB[i];\n      \n      // Se um dos arrays acabou, o menor vence\n      if (partA === undefined) return -1;\n      if (partB === undefined) return 1;\n      \n      // Se ambos são números, compara numericamente\n      const numA = parseInt(partA, 10);\n      const numB = parseInt(partB, 10);\n      \n      if (!isNaN(numA) && !isNaN(numB)) {\n        if (numA !== numB) return numA - numB;\n      } else {\n        // Compara caractere a caractere\n        if (partA < partB) return -1;\n        if (partA > partB) return 1;\n      }\n    }\n    \n    return 0;\n  });\n}\n```",
+      "synthesized": false,
+      "selectedBy": "behavior",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 8250,
+          "dismissed": false,
+          "output": "```js\nfunction solve(lista) {\n  return lista.slice().sort((a, b) => {\n    const partsA = a.split(/(\\d+)/);\n    const partsB = b.split(/(\\d+)/);\n    \n    for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {\n      const partA = partsA[i];\n      const partB = partsB[i];\n      \n      // Se um dos arrays acabou, o menor vence\n      if (partA === undefined) return -1;\n      if (partB === undefined) return 1;\n      \n      // Se ambos são números, compara numericamente\n      const numA = parseInt(partA, 10);\n      const numB = parseInt(partB, 10);\n      \n      if (!isNaN(numA) && !isNaN(numB)) {\n        if (numA !== numB) return numA - numB;\n      } else {\n        // Compara caractere a caractere\n        if (partA < partB) return -1;\n        if (partA > partB) return 1;\n      }\n    }\n    \n    return 0;\n  });\n}\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "sig": "34d06bdecb8a3669",
+            "detail": "no generated tests; behavior compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 6634,
+          "dismissed": false,
+          "output": "```javascript\nfunction solve(lista) {\n  const naturalCompare = (a, b) => {\n    const regex = /(\\d+|\\D+)/g;\n    const partsA = a.match(regex) || [];\n    const partsB = b.match(regex) || [];\n    \n    for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {\n      const partA = partsA[i];\n      const partB = partsB[i];\n      \n      if (partA === undefined) return -1;\n      if (partB === undefined) return 1;\n      \n      const isNumA = /^\\d+$/.test(partA);\n      const isNumB = /^\\d+$/.test(partB);\n      \n      if (isNumA && isNumB) {\n        const numA = parseInt(partA, 10);\n        const numB = parseInt(partB, 10);\n        if (numA !== numB) return numA - numB;\n      } else {\n        if (partA !== partB) {\n          return partA < partB ? -1 : 1;\n        }\n      }\n    }\n    \n    return 0;\n  };\n  \n  return [...lista].sort(naturalCompare);\n}\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "sig": "34d06bdecb8a3669",
+            "detail": "no generated tests; behavior compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 1977,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-dia-semana",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6526,
+      "output": "```js\nfunction solve(data) {\n  const [year, month, day] = data.split('-').map(Number);\n  const date = new Date(Date.UTC(year, month - 1, day));\n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return days[date.getUTCDay()];\n}\n```",
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-dia-semana",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4236,
+      "output": "```javascript\nfunction solve(data) {\n  const [year, month, day] = data.split('-').map(Number);\n  const date = new Date(year, month - 1, day);\n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return days[date.getDay()];\n}\n```",
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-dia-semana",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7760,
+      "output": "```javascript\nfunction solve(data) {\n  const [ano, mes, dia] = data.split('-').map(Number);\n  const dataObj = new Date(Date.UTC(ano, mes - 1, dia));\n  const diasSemana = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return diasSemana[dataObj.getUTCDay()];\n}\n```",
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-dia-semana",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7029,
+      "output": "```js\nfunction solve(data) {\n  const [year, month, day] = data.split('-').map(Number);\n  const date = new Date(Date.UTC(year, month - 1, day));\n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return days[date.getUTCDay()];\n}\n```",
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-dia-semana",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 20528,
+      "output": "```js\nfunction solve(data) {\n  const [year, month, day] = data.split('-').map(Number);\n  const date = new Date(Date.UTC(year, month - 1, day));\n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return days[date.getUTCDay()];\n}\n```",
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-dia-semana",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 6387,
+      "branchesMs": 6387,
+      "output": "```js\nfunction solve(data) {\n  const [year, month, day] = data.split('-').map(Number);\n  const date = new Date(year, month - 1, day);\n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return days[date.getDay()];\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6329,
+          "dismissed": false,
+          "output": "```js\nfunction solve(data) {\n  const [year, month, day] = data.split('-').map(Number);\n  const date = new Date(year, month - 1, day);\n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  return days[date.getDay()];\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 7,
+            "total": 7,
+            "detail": "generated tests: 7/7 tests",
+            "sig": "e3acbfb5dc9592d4"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 4,
+      "total": 4,
+      "detail": "4/4 tests"
+    },
+    {
+      "taskId": "hard-levenshtein",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 8640,
+      "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n\n  // Criar matriz dp[m+1][n+1]\n  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));\n\n  // Inicializar primeira linha e primeira coluna\n  for (let i = 0; i <= m; i++) {\n    dp[i][0] = i;\n  }\n  for (let j = 0; j <= n; j++) {\n    dp[0][j] = j;\n  }\n\n  // Preencher a matriz\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],     // remoção\n          dp[i][j - 1],     // inserção\n          dp[i - 1][j - 1]  // substituição\n        );\n      }\n    }\n  }\n\n  return dp[m][n];\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-levenshtein",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 6599,
+      "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n  \n  // Create a matrix to store distances\n  const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));\n  \n  // Initialize base cases\n  for (let i = 0; i <= m; i++) {\n    dp[i][0] = i; // Deleting all characters from a to match empty b\n  }\n  for (let j = 0; j <= n; j++) {\n    dp[0][j] = j; // Inserting all characters to match b from empty a\n  }\n  \n  // Fill the matrix\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1]; // No operation needed\n      } else {\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],    // Deletion\n          dp[i][j - 1],    // Insertion\n          dp[i - 1][j - 1] // Substitution\n        );\n      }\n    }\n  }\n  \n  return dp[m][n];\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-levenshtein",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 10236,
+      "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n\n  // Cria uma matriz m x n inicializada com zeros\n  const dp = Array(m + 1)\n    .fill(null)\n    .map(() => Array(n + 1).fill(0));\n\n  // Preenche a primeira coluna (remoções)\n  for (let i = 0; i <= m; i++) {\n    dp[i][0] = i;\n  }\n\n  // Preenche a primeira linha (inserções)\n  for (let j = 0; j <= n; j++) {\n    dp[0][j] = j;\n  }\n\n  // Preenche a matriz dinâmica\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        // Caracteres iguais: custo 0\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        // Caracteres diferentes: custo 1 para operação mínima\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],    // remoção\n          dp[i][j - 1],    // inserção\n          dp[i - 1][j - 1] // substituição\n        );\n      }\n    }\n  }\n\n  return dp[m][n];\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-levenshtein",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 8727,
+      "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n  const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));\n\n  for (let i = 0; i <= m; i++) dp[i][0] = i;\n  for (let j = 0; j <= n; j++) dp[0][j] = j;\n\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],      // remoção\n          dp[i][j - 1],      // inserção\n          dp[i - 1][j - 1]   // substituição\n        );\n      }\n    }\n  }\n\n  return dp[m][n];\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-levenshtein",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 18113,
+      "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n  \n  // Cria a matriz DP\n  const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));\n  \n  // Inicializa a primeira linha e coluna\n  for (let i = 0; i <= m; i++) {\n    dp[i][0] = i;\n  }\n  for (let j = 0; j <= n; j++) {\n    dp[0][j] = j;\n  }\n  \n  // Preenche a matriz DP\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],    // remoção\n          dp[i][j - 1],    // inserção\n          dp[i - 1][j - 1] // substituição\n        );\n      }\n    }\n  }\n  \n  return dp[m][n];\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-levenshtein",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 8289,
+      "branchesMs": 8289,
+      "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n  \n  const dp = Array(m + 1).fill(0).map(() => Array(n + 1).fill(0));\n  \n  for (let i = 0; i <= m; i++) {\n    dp[i][0] = i;\n  }\n  \n  for (let j = 0; j <= n; j++) {\n    dp[0][j] = j;\n  }\n  \n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],      // remoção\n          dp[i][j - 1],      // inserção\n          dp[i - 1][j - 1]   // substituição\n        );\n      }\n    }\n  }\n  \n  return dp[m][n];\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 8242,
+          "dismissed": false,
+          "output": "```js\nfunction solve(a, b) {\n  const m = a.length;\n  const n = b.length;\n  \n  const dp = Array(m + 1).fill(0).map(() => Array(n + 1).fill(0));\n  \n  for (let i = 0; i <= m; i++) {\n    dp[i][0] = i;\n  }\n  \n  for (let j = 0; j <= n; j++) {\n    dp[0][j] = j;\n  }\n  \n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (a[i - 1] === b[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1];\n      } else {\n        dp[i][j] = 1 + Math.min(\n          dp[i - 1][j],      // remoção\n          dp[i][j - 1],      // inserção\n          dp[i - 1][j - 1]   // substituição\n        );\n      }\n    }\n  }\n  \n  return dp[m][n];\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 6,
+            "total": 6,
+            "detail": "generated tests: 6/6 tests",
+            "sig": "5cdf968a4d7271fb"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-topo-lexico",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 8441,
+      "output": "```js\nfunction solve(n, arestas) {\n  const adj = Array.from({ length: n }, () => []);\n  const indeg = new Array(n).fill(0);\n  \n  for (const [a, b] of arestas) {\n    adj[a].push(b);\n    indeg[b]++;\n  }\n  \n  // Usar min-heap (fila de prioridade) para sempre escolher o menor índice\n  const heap = [];\n  for (let i = 0; i < n; i++) {\n    if (indeg[i] === 0) heap.push(i);\n  }\n  \n  // Ordenar inicialmente\n  heap.sort((a, b) => a - b);\n  \n  const resultado = [];\n  let idx = 0;\n  \n  while (idx < heap.length) {\n    const u = heap[idx++];\n    resultado.push(u);\n    \n    for (const v of adj[u]) {\n      indeg[v]--;\n      if (indeg[v] === 0) {\n        heap.push(v);\n        heap.sort((a, b) => a - b);\n      }\n    }\n  }\n  \n  return resultado.length === n ? resultado : null;\n}\n```",
+      "pass": false,
+      "passed": 3,
+      "total": 5,
+      "detail": "3/5 tests"
+    },
+    {
+      "taskId": "hard-topo-lexico",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 8897,
+      "output": "```js\nfunction solve(n, arestas) {\n    const graos = new Array(n).fill(0);\n    const vizinhos = Array.from({ length: n }, () => []);\n    \n    for (const [a, b] of arestas) {\n        graos[b]++;\n        vizinhos[a].push(b);\n    }\n    \n    const resultado = [];\n    const disponiveis = [];\n    \n    // Encontrar todos os vértices com grau zero\n    for (let i = 0; i < n; i++) {\n        if (graos[i] === 0) {\n            disponiveis.push(i);\n        }\n    }\n    \n    // Ordenar para sempre pegar o menor primeiro\n    disponiveis.sort((a, b) => a - b);\n    \n    while (disponiveis.length > 0) {\n        // Pegar o menor índice disponível\n        const atual = disponiveis.shift();\n        resultado.push(atual);\n        \n        // Processar vizinhos\n        for (const vizinho of vizinhos[atual]) {\n            graos[vizinho]--;\n            if (graos[vizinho] === 0) {\n                // Manter ordenado\n                let i = 0;\n                while (i < disponiveis.length && disponiveis[i] < vizinho) {\n                    i++;\n                }\n                disponiveis.splice(i, 0, vizinho);\n            }\n        }\n    }\n    \n    // Verificar se há ciclo (nem todos os vértices foram processados)\n    return resultado.length === n ? resultado : null;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-topo-lexico",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 9967,
+      "output": "```js\nfunction solve(n, arestas) {\n  const adj = Array.from({ length: n }, () => []);\n  const indegree = new Array(n).fill(0);\n\n  for (const [a, b] of arestas) {\n    adj[a].push(b);\n    indegree[b]++;\n  }\n\n  const result = [];\n  const available = [];\n\n  for (let i = 0; i < n; i++) {\n    if (indegree[i] === 0) {\n      available.push(i);\n    }\n  }\n\n  available.sort((a, b) => a - b);\n\n  while (available.length > 0) {\n    const curr = available.shift();\n    result.push(curr);\n\n    for (const next of adj[curr]) {\n      indegree[next]--;\n      if (indegree[next] === 0) {\n        const idx = available.findIndex(x => x > next);\n        available.splice(idx === -1 ? available.length : idx, 0, next);\n      }\n    }\n\n    available.sort((a, b) => a - b);\n  }\n\n  return result.length === n ? result : null;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-topo-lexico",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 8635,
+      "output": "```js\nfunction solve(n, arestas) {\n    const grau = Array(n).fill(0);\n    const adj = Array.from({ length: n }, () => []);\n\n    for (const [a, b] of arestas) {\n        adj[a].push(b);\n        grau[b]++;\n    }\n\n    const fila = [];\n    for (let i = 0; i < n; i++) {\n        if (grau[i] === 0) fila.push(i);\n    }\n\n    fila.sort((a, b) => a - b);\n\n    const resultado = [];\n    while (fila.length > 0) {\n        fila.sort((a, b) => a - b);\n        const u = fila.shift();\n        resultado.push(u);\n\n        for (const v of adj[u]) {\n            grau[v]--;\n            if (grau[v] === 0) {\n                fila.push(v);\n            }\n        }\n    }\n\n    return resultado.length === n ? resultado : null;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-topo-lexico",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 23435,
+      "output": "```js\nfunction solve(n, arestas) {\n  const grau = new Array(n).fill(0);\n  const adj = Array.from({ length: n }, () => []);\n\n  for (const [a, b] of arestas) {\n    adj[a].push(b);\n    grau[b]++;\n  }\n\n  // Ordena as adjacências para garantir lexicografia consistente\n  for (let i = 0; i < n; i++) {\n    adj[i].sort((x, y) => x - y);\n  }\n\n  // Heap mínimo manual (array simples por ser pequeno)\n  const heap = [];\n  for (let i = 0; i < n; i++) {\n    if (grau[i] === 0) heap.push(i);\n  }\n  heap.sort((a, b) => a - b);\n\n  const resultado = [];\n  while (heap.length > 0) {\n    // Remove menor elemento\n    const v = heap.shift();\n    resultado.push(v);\n\n    // Atualiza vizinhos\n    for (const vizinho of adj[v]) {\n      grau[vizinho]--;\n      if (grau[vizinho] === 0) {\n        // Insere mantendo ordenado\n        let i = 0;\n        while (i < heap.length && heap[i] < vizinho) i++;\n        heap.splice(i, 0, vizinho);\n      }\n    }\n  }\n\n  return resultado.length === n ? resultado : null;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-topo-lexico",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 8793,
+      "branchesMs": 8793,
+      "output": "```js\nfunction solve(n, arestas) {\n  const adj = Array.from({ length: n }, () => []);\n  const inDeg = new Array(n).fill(0);\n\n  for (const [a, b] of arestas) {\n    adj[a].push(b);\n    inDeg[b]++;\n  }\n\n  const result = [];\n  const available = [];\n\n  for (let i = 0; i < n; i++) {\n    if (inDeg[i] === 0) {\n      available.push(i);\n    }\n  }\n\n  // Sort to always pick the smallest index first\n  available.sort((a, b) => a - b);\n\n  while (available.length > 0) {\n    const node = available.shift();\n    result.push(node);\n\n    for (const neighbor of adj[node]) {\n      inDeg[neighbor]--;\n      if (inDeg[neighbor] === 0) {\n        // Insert in sorted order\n        let pos = 0;\n        while (pos < available.length && available[pos] < neighbor) {\n          pos++;\n        }\n        available.splice(pos, 0, neighbor);\n      }\n    }\n  }\n\n  return result.length === n ? result : null;\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 8745,
+          "dismissed": false,
+          "output": "```js\nfunction solve(n, arestas) {\n  const adj = Array.from({ length: n }, () => []);\n  const inDeg = new Array(n).fill(0);\n\n  for (const [a, b] of arestas) {\n    adj[a].push(b);\n    inDeg[b]++;\n  }\n\n  const result = [];\n  const available = [];\n\n  for (let i = 0; i < n; i++) {\n    if (inDeg[i] === 0) {\n      available.push(i);\n    }\n  }\n\n  // Sort to always pick the smallest index first\n  available.sort((a, b) => a - b);\n\n  while (available.length > 0) {\n    const node = available.shift();\n    result.push(node);\n\n    for (const neighbor of adj[node]) {\n      inDeg[neighbor]--;\n      if (inDeg[neighbor] === 0) {\n        // Insert in sorted order\n        let pos = 0;\n        while (pos < available.length && available[pos] < neighbor) {\n          pos++;\n        }\n        available.splice(pos, 0, neighbor);\n      }\n    }\n  }\n\n  return result.length === n ? result : null;\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 4,
+            "total": 4,
+            "detail": "generated tests: 4/4 tests",
+            "sig": "03e23c3f5bfd4eac"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-lucro-2",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 9226,
+      "output": "```js\nfunction solve(precos) {\n  if (!precos || preco.length === 0) return 0;\n  \n  const n = preco.length;\n  if (n === 1) return 0;\n  \n  // Lucro máximo com até duas transações\n  // dp[i][k]: lucro máximo até o dia i com no máximo k transções\n  // k=0: 0 transações, lucro 0\n  // k=1: 1 transação (compra + venda)\n  // k=2: 2 transações\n  \n  const dp = new Array(n).fill(null).map(() => new Array(3).fill(0));\n  \n  // dp[i][1]: melhor lucro com 1 transação até o dia i\n  let minPrice = preco[0];\n  for (let i = 1; i < n; i++) {\n    minPrice = Math.min(minPrice, preco[i]);\n    dp[i][1] = Math.max(dp[i - 1][1], preco[i] - minPrice);\n  }\n  \n  // dp[i][2]: melhor lucro com 2 transações até o dia i\n  let maxDiff = -preco[0];\n  for (let i = 1; i < n; i++) {\n    maxDiff = Math.max(maxDiff, dp[i - 1][1] - preco[i]);\n    dp[i][2] = Math.max(dp[i - 1][2], preco[i] + maxDiff);\n  }\n  \n  return dp[n - 1][2];\n}\n```",
+      "pass": false,
+      "passed": 0,
+      "total": 5,
+      "detail": "0/5 tests"
+    },
+    {
+      "taskId": "hard-lucro-2",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 7208,
+      "output": "```js\nfunction solve(precos) {\n  if (precos.length < 2) return 0;\n  \n  let firstBuy = -precos[0];\n  let firstSell = 0;\n  let secondBuy = -precos[0];\n  let secondSell = 0;\n  \n  for (let i = 1; i < precos.length; i++) {\n    const price = precos[i];\n    \n    secondSell = Math.max(secondSell, secondBuy + price);\n    secondBuy = Math.max(secondBuy, firstSell - price);\n    firstSell = Math.max(firstSell, firstBuy + price);\n    firstBuy = Math.max(firstBuy, -price);\n  }\n  \n  return Math.max(0, firstSell, secondSell);\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-lucro-2",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 10860,
+      "output": "```js\nfunction solve(precos) {\n  if (!precos || precos.length < 2) return 0;\n  \n  const n = precos.length;\n  \n  // dp[i] = lucro máximo com até uma transação até o dia i\n  const um = new Array(n).fill(0);\n  let minPreco = precos[0];\n  for (let i = 1; i < n; i++) {\n    um[i] = Math.max(um[i - 1], precos[i] - minPreco);\n    minPreco = Math.min(minPreco, precos[i]);\n  }\n  \n  // dp2[i] = lucro máximo com até duas transações até o dia i\n  const dois = new Array(n).fill(0);\n  let maxPreco = precos[n - 1];\n  for (let i = n - 2; i >= 0; i--) {\n    dois[i] = Math.max(dois[i + 1], maxPreco - precos[i]);\n    maxPreco = Math.max(maxPreco, precos[i]);\n  }\n  \n  // Máximo: uma transação até dia i + uma transação de i em diante\n  let maxLucro = 0;\n  for (let i = 0; i < n; i++) {\n    maxLucro = Math.max(maxLucro, um[i] + dois[i]);\n  }\n  \n  return maxLucro;\n}\n```",
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-lucro-2",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7925,
+      "output": "```js\nfunction solve(precos) {\n    if (!precos || preco.length < 2) return 0;\n    \n    const n = preco.length;\n    let profit1 = 0, profit2 = 0;\n    let buy1 = preco[0], buy2 = preco[0];\n    \n    for (let i = 1; i < n; i++) {\n        const price = preco[i];\n        \n        profit2 = Math.max(profit2, price + buy1 - profit1);\n        buy2 = Math.max(buy2, buy1 - price);\n        profit1 = Math.max(profit1, price - buy1);\n        buy1 = Math.min(buy1, price);\n    }\n    \n    return profit2;\n}\n```",
+      "pass": false,
+      "passed": 0,
+      "total": 5,
+      "detail": "0/5 tests"
+    },
+    {
+      "taskId": "hard-lucro-2",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 18111,
+      "output": "```js\nfunction solve(precos) {\n    if (!precos || preco.length === 0) return 0;\n    \n    const n = preco.length;\n    if (n < 2) return 0;\n    \n    let lucroMaximo = 0;\n    let menorPreco = preco[0];\n    \n    const primeiraTransacao = new Array(n).fill(0);\n    \n    for (let i = 1; i < n; i++) {\n        menorPreco = Math.min(menorPreco, preco[i]);\n        primeiraTransacao[i] = Math.max(primeiraTransacao[i-1], preco[i] - menorPreco);\n    }\n    \n    let maiorPreco = preco[n-1];\n    \n    for (let i = n-2; i >= 0; i--) {\n        maiorPreco = Math.max(maiorPreco, preco[i]);\n        lucroMaximo = Math.max(\n            lucroMaximo,\n            primeiraTransacao[i] + (maiorPreco - preco[i])\n        );\n    }\n    \n    return lucroMaximo;\n}\n```",
+      "pass": false,
+      "passed": 0,
+      "total": 5,
+      "detail": "0/5 tests"
+    },
+    {
+      "taskId": "hard-lucro-2",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 9569,
+      "branchesMs": 9569,
+      "output": "```js\nfunction solve(precos) {\n  if (precos.length === 0) return 0;\n\n  const n = precos.length;\n  if (n < 2) return 0;\n\n  // lucros[i] = lucro máximo com até 1 transação até o dia i (incluindo venda no dia i ou antes)\n  const left = new Array(n).fill(0);\n  let minPrice = precos[0];\n  for (let i = 1; i < n; i++) {\n    minPrice = Math.min(minPrice, precos[i]);\n    left[i] = Math.max(left[i - 1], precos[i] - minPrice);\n  }\n\n  // right[i] = lucro máximo com até 1 transação a partir do dia i (compra no dia i ou depois, venda depois)\n  const right = new Array(n).fill(0);\n  let maxPrice = precos[n - 1];\n  for (let i = n - 2; i >= 0; i--) {\n    maxPrice = Math.max(maxPrice, precos[i]);\n    right[i] = Math.max(right[i + 1], maxPrice - precos[i]);\n  }\n\n  // maximo lucro com até 2 transações\n  let maxLucro = 0;\n  for (let i = 0; i < n; i++) {\n    maxLucro = Math.max(maxLucro, left[i] + right[i]);\n  }\n\n  // também considera a possibilidade de apenas uma transação (caso right[0] seja melhor que a melhor combinação)\n  return Math.max(maxLucro, right[0]);\n}\n```",
+      "synthesized": false,
+      "selectedBy": "fast",
+      "escalated": false,
+      "hedged": null,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 9513,
+          "dismissed": false,
+          "output": "```js\nfunction solve(precos) {\n  if (precos.length === 0) return 0;\n\n  const n = precos.length;\n  if (n < 2) return 0;\n\n  // lucros[i] = lucro máximo com até 1 transação até o dia i (incluindo venda no dia i ou antes)\n  const left = new Array(n).fill(0);\n  let minPrice = precos[0];\n  for (let i = 1; i < n; i++) {\n    minPrice = Math.min(minPrice, precos[i]);\n    left[i] = Math.max(left[i - 1], precos[i] - minPrice);\n  }\n\n  // right[i] = lucro máximo com até 1 transação a partir do dia i (compra no dia i ou depois, venda depois)\n  const right = new Array(n).fill(0);\n  let maxPrice = precos[n - 1];\n  for (let i = n - 2; i >= 0; i--) {\n    maxPrice = Math.max(maxPrice, precos[i]);\n    right[i] = Math.max(right[i + 1], maxPrice - precos[i]);\n  }\n\n  // maximo lucro com até 2 transações\n  let maxLucro = 0;\n  for (let i = 0; i < n; i++) {\n    maxLucro = Math.max(maxLucro, left[i] + right[i]);\n  }\n\n  // também considera a possibilidade de apenas uma transação (caso right[0] seja melhor que a melhor combinação)\n  return Math.max(maxLucro, right[0]);\n}\n```",
+          "verify": {
+            "pass": true,
+            "passed": 3,
+            "total": 3,
+            "detail": "generated tests: 3/3 tests",
+            "sig": "503b67a643414a6b"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "passed": 5,
+      "total": 5,
+      "detail": "5/5 tests"
+    },
+    {
+      "taskId": "hard-inverter-grafemas",
+      "kind": "code",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5809,
+      "output": "```js\nfunction solve(s) {\n  return [...s].reverse().join('');\n}\n```",
+      "pass": false,
+      "passed": 2,
+      "total": 5,
+      "detail": "2/5 tests"
+    },
+    {
+      "taskId": "hard-inverter-grafemas",
+      "kind": "code",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 6583,
+      "output": "```javascript\nfunction solve(s) {\n    return Array.from(s).reverse().join('');\n}\n```",
+      "pass": false,
+      "passed": 2,
+      "total": 5,
+      "detail": "2/5 tests"
+    },
+    {
+      "taskId": "hard-inverter-grafemas",
+      "kind": "code",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7154,
+      "output": "```js\nfunction solve(s) {\n  return Array.from(s, c => c).reverse().join('');\n}\n```",
+      "pass": false,
+      "passed": 2,
+      "total": 5,
+      "detail": "2/5 tests"
+    },
+    {
+      "taskId": "hard-inverter-grafemas",
+      "kind": "code",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 8797,
+      "output": "```js\nfunction solve(s) {\n  // Captura grafemas completos usando Unicode regex (inclui caracteres base + acentos combinados, ZWJ sequences para emojis, e bandeiras)\n  const graphemes = s.match(/[\\p{L}\\p{M}\\p{Emoji}|\\u{1F30D}-\\u{1F6FF}|\\uD83C[\\uDC00-\\uDFFF]|\\uD83D[\\uDC00-\\uDFFF]|[\\u2600-\\u26FF]|\\uD83E[\\uDD00-\\uDFFF]|\\uD83C[\\uDD00-\\uDDFF]|[\\u0300-\\u036F])/gu);\n  if (!graphemes) return '';\n  return graphemes.reverse().join('');\n}\n```",
+      "pass": false,
+      "detail": "code did not run: SyntaxError: Invalid regular expression: /[\\p{L}\\p{M}\\p{Emoji}|\\u{1F30D}-\\u{1F6FF}|\\uD83C[\\uDC00-\\uDFFF]|\\uD83D[\\uDC00-\\uDFFF]|[\\u2600-\\u26FF]|\\uD83E[\\uDD00-\\uDFFF]|\\uD83C[\\uDD00-\\uD"
+    },
+    {
+      "taskId": "hard-inverter-grafemas",
+      "kind": "code",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15571,
+      "output": "```js\nfunction solve(s) {\n  return [...s].reverse().join('');\n}\n```",
+      "pass": false,
+      "passed": 2,
+      "total": 5,
+      "detail": "2/5 tests"
+    },
+    {
+      "taskId": "hard-inverter-grafemas",
+      "kind": "code",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 13779,
+      "branchesMs": 13779,
+      "output": "```js\nfunction solve(s) {\n  return Array.from(s, c => c).reverse().join('');\n}\n```",
+      "synthesized": false,
+      "selectedBy": "behavior",
+      "escalated": true,
+      "hedged": false,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5866,
+          "dismissed": false,
+          "output": "```js\nfunction solve(s) {\n  return Array.from(s, c => c).reverse().join('');\n}\n```",
+          "verify": {
+            "pass": false,
+            "passed": 2,
+            "total": 3,
+            "detail": "generated tests: 2/3 tests",
+            "sig": "54a57b6d0c19628d"
+          },
+          "pass": false
+        },
+        {
+          "agent": "claude",
+          "status": "cancelled",
+          "durationMs": 7859,
+          "dismissed": true,
+          "output": "```js\nfunction solve(s) {\n  const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });\n  const segments = [...segmenter.segment(s)];\n  const reversed = segments.reverse().map(seg => seg.segment).join('');\n  return reversed;\n}\n```",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7490,
+          "dismissed": false,
+          "output": "```js\nfunction solve(s) {\n  return Array.from(s).reverse().join('');\n}\n```",
+          "verify": {
+            "pass": false,
+            "passed": 2,
+            "total": 3,
+            "detail": "generated tests: 2/3 tests",
+            "sig": "54a57b6d0c19628d"
+          },
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": false,
+      "passed": 2,
+      "total": 5,
+      "detail": "2/5 tests"
+    },
+    {
+      "taskId": "hard-qa-strawberry",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5815,
+      "output": "3",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-strawberry",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 3715,
+      "output": "3",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-strawberry",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 6837,
+      "output": "3",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-strawberry",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6320,
+      "output": "3",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-strawberry",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 14944,
+      "output": "3",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-strawberry",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 5770,
+      "branchesMs": 5770,
+      "output": "3",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5762,
+          "dismissed": false,
+          "output": "3",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3533,
+          "dismissed": false,
+          "output": "3",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 2234,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-decimal",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5821,
+      "output": "9.9",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-decimal",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 3313,
+      "output": "9.9",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-decimal",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7288,
+      "output": "9.9",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-decimal",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6323,
+      "output": "9.9",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-decimal",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15613,
+      "output": "9.9",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-decimal",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 5720,
+      "branchesMs": 5719,
+      "output": "9.9",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5712,
+          "dismissed": false,
+          "output": "9.9",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4012,
+          "dismissed": false,
+          "output": "9.9",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 1704,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-sort-js",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5809,
+      "output": "[1, 10, 3]",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-sort-js",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 6269,
+      "output": "[\"1\", \"10\", \"3\"]",
+      "pass": false,
+      "detail": "faltou: \\[\\s*1\\s*,\\s*10\\s*,\\s*3\\s*\\]"
+    },
+    {
+      "taskId": "hard-qa-sort-js",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7016,
+      "output": "`[10, 1, 3]`",
+      "pass": false,
+      "detail": "faltou: \\[\\s*1\\s*,\\s*10\\s*,\\s*3\\s*\\]"
+    },
+    {
+      "taskId": "hard-qa-sort-js",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6461,
+      "output": "[1, 10, 3]",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-sort-js",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15367,
+      "output": "[1, 10, 3]",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-sort-js",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 14261,
+      "branchesMs": 14261,
+      "output": "[1, 10, 3]",
+      "synthesized": false,
+      "selectedBy": "verify",
+      "escalated": true,
+      "hedged": false,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5756,
+          "dismissed": false,
+          "output": "[\"1\", \"10\", \"3\"]",
+          "verify": {
+            "pass": false,
+            "computed": "[1,10,3]",
+            "detail": "expression value [1,10,3]: differs"
+          },
+          "pass": false
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4677,
+          "dismissed": false,
+          "output": "```javascript\n[10, 1, 3]\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": false
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7175,
+          "dismissed": false,
+          "output": "[10, 1, 3]",
+          "verify": {
+            "pass": false,
+            "computed": "[1,10,3]",
+            "detail": "expression value [1,10,3]: differs"
+          },
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 3824,
+          "dismissed": false,
+          "output": "[1, 10, 3]",
+          "verify": {
+            "pass": true,
+            "computed": "[1,10,3]",
+            "detail": "expression value [1,10,3]: matches"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-bola",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5836,
+      "output": "10",
+      "pass": false,
+      "detail": "faltou: \\b5\\b"
+    },
+    {
+      "taskId": "hard-qa-bola",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4119,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-bola",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 6840,
+      "output": "10",
+      "pass": false,
+      "detail": "faltou: \\b5\\b"
+    },
+    {
+      "taskId": "hard-qa-bola",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6187,
+      "output": "10",
+      "pass": false,
+      "detail": "faltou: \\b5\\b"
+    },
+    {
+      "taskId": "hard-qa-bola",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15225,
+      "output": "10",
+      "pass": false,
+      "detail": "faltou: \\b5\\b"
+    },
+    {
+      "taskId": "hard-qa-bola",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 5874,
+      "branchesMs": 5874,
+      "output": "5",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5867,
+          "dismissed": false,
+          "output": "5",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4576,
+          "dismissed": false,
+          "output": "5",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 1294,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-maquinas",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5899,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-maquinas",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 3890,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-maquinas",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7152,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-maquinas",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6263,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-maquinas",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15106,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-maquinas",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 5760,
+      "branchesMs": 5760,
+      "output": "5",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5753,
+          "dismissed": false,
+          "output": "5",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3861,
+          "dismissed": false,
+          "output": "5",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 1894,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-coercao",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5929,
+      "output": "14",
+      "pass": false,
+      "detail": "faltou: \\b24\\b"
+    },
+    {
+      "taskId": "hard-qa-coercao",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 3859,
+      "output": "'24'",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-coercao",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7003,
+      "output": "22",
+      "pass": false,
+      "detail": "faltou: \\b24\\b"
+    },
+    {
+      "taskId": "hard-qa-coercao",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6363,
+      "output": "22",
+      "pass": false,
+      "detail": "faltou: \\b24\\b"
+    },
+    {
+      "taskId": "hard-qa-coercao",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 14808,
+      "output": "18",
+      "pass": false,
+      "detail": "faltou: \\b24\\b"
+    },
+    {
+      "taskId": "hard-qa-coercao",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 10892,
+      "branchesMs": 10892,
+      "output": "'24'",
+      "synthesized": false,
+      "selectedBy": "verify",
+      "escalated": true,
+      "hedged": false,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6955,
+          "dismissed": false,
+          "output": "'224'",
+          "verify": {
+            "pass": false,
+            "computed": "24",
+            "detail": "expression value 24: differs"
+          },
+          "pass": false
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3923,
+          "dismissed": false,
+          "output": "'24'",
+          "verify": {
+            "pass": true,
+            "computed": "24",
+            "detail": "expression value 24: matches"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 3932,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-round-py",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6311,
+      "output": "3",
+      "pass": false,
+      "detail": "faltou: ^\\W*2\\b"
+    },
+    {
+      "taskId": "hard-qa-round-py",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 3674,
+      "output": "2",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-round-py",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7080,
+      "output": "3",
+      "pass": false,
+      "detail": "faltou: ^\\W*2\\b"
+    },
+    {
+      "taskId": "hard-qa-round-py",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6490,
+      "output": "2",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-round-py",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 14422,
+      "output": "3",
+      "pass": false,
+      "detail": "faltou: ^\\W*2\\b"
+    },
+    {
+      "taskId": "hard-qa-round-py",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 6105,
+      "branchesMs": 6105,
+      "output": "2",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6097,
+          "dismissed": false,
+          "output": "2",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3744,
+          "dismissed": false,
+          "output": "2",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 2359,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-floordiv",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5819,
+      "output": "-4",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-floordiv",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 3208,
+      "output": "-4",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-floordiv",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7411,
+      "output": "-4",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-floordiv",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6384,
+      "output": "-4",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-floordiv",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 14506,
+      "output": "-4",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-floordiv",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 6136,
+      "branchesMs": 6136,
+      "output": "-4",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6127,
+          "dismissed": false,
+          "output": "-4",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3547,
+          "dismissed": false,
+          "output": "-4",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 2586,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-parseint",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6041,
+      "output": "0",
+      "pass": false,
+      "detail": "faltou: ^\\W*5\\b"
+    },
+    {
+      "taskId": "hard-qa-parseint",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 8922,
+      "output": "5",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-parseint",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 6433,
+      "output": "0",
+      "pass": false,
+      "detail": "faltou: ^\\W*5\\b"
+    },
+    {
+      "taskId": "hard-qa-parseint",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6377,
+      "output": "0",
+      "pass": false,
+      "detail": "faltou: ^\\W*5\\b"
+    },
+    {
+      "taskId": "hard-qa-parseint",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 14230,
+      "output": "0",
+      "pass": false,
+      "detail": "faltou: ^\\W*5\\b"
+    },
+    {
+      "taskId": "hard-qa-parseint",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 13782,
+      "branchesMs": 13781,
+      "output": "0",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": false,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 5803,
+          "dismissed": false,
+          "output": "0",
+          "verify": {
+            "pass": false,
+            "computed": "5",
+            "detail": "expression value 5: differs"
+          },
+          "pass": false
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3816,
+          "dismissed": false,
+          "output": "0",
+          "verify": {
+            "pass": false,
+            "computed": "5",
+            "detail": "expression value 5: differs"
+          },
+          "pass": false
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7006,
+          "dismissed": false,
+          "output": "0",
+          "verify": {
+            "pass": false,
+            "computed": "5",
+            "detail": "expression value 5: differs"
+          },
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 4158,
+          "dismissed": false,
+          "output": "0",
+          "verify": {
+            "pass": false,
+            "computed": "5",
+            "detail": "expression value 5: differs"
+          },
+          "pass": false
+        }
+      ],
+      "pass": false,
+      "detail": "faltou: ^\\W*5\\b"
+    },
+    {
+      "taskId": "hard-qa-sextas-13",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5979,
+      "output": "1",
+      "pass": false,
+      "detail": "faltou: ^\\W*3\\b|\\btr[eê]s\\b"
+    },
+    {
+      "taskId": "hard-qa-sextas-13",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 10875,
+      "output": "1",
+      "pass": false,
+      "detail": "faltou: ^\\W*3\\b|\\btr[eê]s\\b"
+    },
+    {
+      "taskId": "hard-qa-sextas-13",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7407,
+      "output": "3",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-sextas-13",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6293,
+      "output": "1",
+      "pass": false,
+      "detail": "faltou: ^\\W*3\\b|\\btr[eê]s\\b"
+    },
+    {
+      "taskId": "hard-qa-sextas-13",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 14093,
+      "output": "1",
+      "pass": false,
+      "detail": "faltou: ^\\W*3\\b|\\btr[eê]s\\b"
+    },
+    {
+      "taskId": "hard-qa-sextas-13",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 7851,
+      "branchesMs": 7851,
+      "output": "2",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 7135,
+          "dismissed": false,
+          "output": "2",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": false
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 7839,
+          "dismissed": false,
+          "output": "2",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": false
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 714,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": false,
+      "detail": "faltou: ^\\W*3\\b|\\btr[eê]s\\b"
+    },
+    {
+      "taskId": "hard-qa-fev-1900",
+      "kind": "qa",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 5972,
+      "output": "28",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-fev-1900",
+      "kind": "qa",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4783,
+      "output": "28",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-fev-1900",
+      "kind": "qa",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 6892,
+      "output": "28",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-fev-1900",
+      "kind": "qa",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 11403,
+      "output": "28",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-fev-1900",
+      "kind": "qa",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15008,
+      "output": "28",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-qa-fev-1900",
+      "kind": "qa",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 6495,
+      "branchesMs": 6495,
+      "output": "28",
+      "synthesized": false,
+      "selectedBy": "vote",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6484,
+          "dismissed": false,
+          "output": "28",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 3309,
+          "dismissed": false,
+          "output": "28",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "cancelled",
+          "durationMs": 3182,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        },
+        {
+          "agent": "hermes",
+          "status": "cancelled",
+          "durationMs": 0,
+          "dismissed": true,
+          "output": "",
+          "verify": null,
+          "pass": false
+        }
+      ],
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "taskId": "hard-review-sort-numeros",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 7054,
+      "output": "O bug está em `notas.sort()` que, sem parâmetro, ordena em ordem **lexicográfica** (\"100\" vem antes de \"25\"), em vez de numérica.\nCorreção: use `notas.sort((a, b) => b - a)` para ordenar numericamente antes de pegar as 3 maiores.\nAttachment: ~/.openclaw/workspace/bugfix.png",
+      "pass": true,
+      "detail": "pointed out: lexicogr"
+    },
+    {
+      "taskId": "hard-review-sort-numeros",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 5675,
+      "output": "**Bug:** O método `sort()` sem parâmetro ordena elementos como **strings** (lexicográfico), não como números. `[100, 25, 9, 87, 3]` vira `[\"100\", \"25\", \"3\", \"87\", \"9\"]`.\n\n**Correção:** Use `notas.sort((a, b) => b - a).slice(-3)` para ordenação numérica correta.",
+      "pass": true,
+      "detail": "pointed out: lexicogr"
+    },
+    {
+      "taskId": "hard-review-sort-numeros",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7598,
+      "output": "O bug é que `sort()` sem parâmetro ordena como **strings**, não números, então `9` vem antes de `100`.",
+      "pass": true,
+      "detail": "pointed out: como strings?"
+    },
+    {
+      "taskId": "hard-review-sort-numeros",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6910,
+      "output": "O bug é que `sort()` sem argumento ordena lexicalmente por padrão (ex: \"9\" vem antes de \"87\"), então você precisa passar `sort((a,b) => b - a)` para ordenar numericamente em ordem decrescente.",
+      "pass": true,
+      "detail": "pointed out: \\(a,\\s*b\\)\\s*=>\\s*(a\\s*-\\s*b|b\\s*-\\s*a)"
+    },
+    {
+      "taskId": "hard-review-sort-numeros",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 20363,
+      "output": "O bug: `sort()` sem comparador ordena lexicograficamente (como texto), transformando `[100, 25, 9, 87, 3]` em `[100, 25, 3, 87, 9]` e retornando as 3 últimas strings, não as 3 maiores notas numericamente.",
+      "pass": true,
+      "detail": "pointed out: lexicogr"
+    },
+    {
+      "taskId": "hard-review-sort-numeros",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 18580,
+      "branchesMs": 12019,
+      "output": "O bug é que `sort()` sem argumento ordena como strings, não números (ex: \"100\" vem antes de \"25\"). Use `.sort((a, b) => b - a)` para ordenação numérica correta.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6589,
+          "dismissed": false,
+          "output": "O bug é que `sort()` sem argumento ordena lexicograficamente, colocando `87` antes de `9` (string vs número), então o cálculo das 3 maiores notas está errado.\n\nPara corrigir, use `notas.sort((a, b) => b - a)` para ordenar numericamente.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4029,
+          "dismissed": false,
+          "output": "**Bug:** `sort()` sem parâmetro ordena como strings, não números (ex: \"100\" vem antes de \"25\"). Use `sort((a, b) => b - a)` para ordenação numérica correta.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7986,
+          "dismissed": false,
+          "output": "O bug é que `sort()` sem comparador converte elementos para strings, ordenando alfabeticamente em vez de numericamente (ex: `87` vem antes de `100`). A correção é usar `.sort((a, b) => a - b)`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 4770,
+          "dismissed": false,
+          "output": "O bug é que `sort()` sem argumento compara elementos como strings, então `9` vem antes de `25` e `87`. Use `notas.sort((a, b) => b - a)` para ordenar numericamente.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: como strings?"
+    },
+    {
+      "taskId": "hard-review-var-closure",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6504,
+      "output": "O bug é que `var` tem escopo funcional, então o timeout imprime `3` (valor final) três vezes, não 0, 1 e 2.\n\nUse `let` para ter escopo de bloco e capturar o valor correto de cada iteração.",
+      "pass": true,
+      "detail": "pointed out: \\blet\\b"
+    },
+    {
+      "taskId": "hard-review-var-closure",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 5189,
+      "output": "O bug é que `var` tem escopo de função, não de bloco, então todos os callbacks compartilham a mesma variável `i`.\n\nQuando os `setTimeout` executam, o loop já terminou e `i` vale 3, portanto imprime 3 três vezes.",
+      "pass": true,
+      "detail": "pointed out: escopo"
+    },
+    {
+      "taskId": "hard-review-var-closure",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7581,
+      "output": "O bug é que `var i` tem escopo de função, não de bloco, então todos os `setTimeout` compartilham a mesma variável `i` que vale 3 quando a fila de callbacks executa.\n\nSolução: use `let i` para criar uma nova instância de `i` em cada iteração.",
+      "pass": true,
+      "detail": "pointed out: \\blet\\b"
+    },
+    {
+      "taskId": "hard-review-var-closure",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7025,
+      "output": "O bug é que `var` tem escopo de função, não de bloco, então todos os callbacks compartilham a mesma variável `i`, que termina com valor 3 ao final do loop.\n\nSolução: usar `let` em vez de `var` para criar uma nova variável `i` em cada iteração do bloco.",
+      "pass": true,
+      "detail": "pointed out: \\blet\\b"
+    },
+    {
+      "taskId": "hard-review-var-closure",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15202,
+      "output": "Bug: `var` tem escopo funcional, então todos os timeouts compartilham a mesma variável `i`.\n\nAo executar os callbacks, o loop já terminou e `i = 3`, portanto imprime `3, 3, 3`.\n\nSolução: use `let` (escopo de bloco) ou uma IIFE para capturar o valor correto de `i`.",
+      "pass": true,
+      "detail": "pointed out: \\blet\\b"
+    },
+    {
+      "taskId": "hard-review-var-closure",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 42771,
+      "branchesMs": 12324,
+      "output": "O bug é que `var` tem escopo funcional, então todos os `setTimeout` acessam a mesma variável `i`, que vale 3 quando o callback executa.\nUse `let` para criar uma nova variável de bloco a cada iteração.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6694,
+          "dismissed": false,
+          "output": "O bug é que `var` tem escopo funcional, não de bloco, então todos os *callbacks* compartilham a mesma variável `i`, que vale 3 quando o evento de *timeout* é processado.\nIsso imprime 3, 3, 3 em vez de 0, 1, 2.\nAttachment: ~/.openclaw/workspace/outputs/bug_fix.js",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4124,
+          "dismissed": false,
+          "output": "**Bug:** `var` tem escopo funcional, então todas as `setTimeout` acessam a mesma variável `i`, que vale 3 quando o timer executa.\n\n**Solução:** Use `let` para criar uma nova variável de bloco a cada iteração.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 8196,
+          "dismissed": false,
+          "output": "O bug é que `var` tem escopo funcional, não de bloco: todos os timeouts compartilham a mesma variável `i`, que vale 3 quando os callbacks executam (depois que o loop termina).\n\nUse `let` para criar uma nova instância de `i` em cada iteração:\n\n```js\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 4360,
+          "dismissed": false,
+          "output": "O bug é que `var` tem escopo de função, então todos os timeouts compartilham o mesmo `i`, que vale 3 quando a função é executada.\nUse `let` para criar um novo escopo a cada iteração: `for (let i = 0; i < 3; i++)`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: \\blet\\b"
+    },
+    {
+      "taskId": "hard-review-map-parseint",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 7490,
+      "output": "O bug é que `map` passa o **índice** como segundo argumento, então `parseInt` interpreta cada string na base numérica do índice: `\"10\".parseInt(0)` vira `\"10\"` (base 10), mas `\"10\".parseInt(1)` e `\"10\".parseInt(2)` falham ou retornam `NaN` porque base 1 e base 2 não suportam o dígito `1` e `0` da mesma forma, resultando em `[10, NaN, NaN]` em vez de `[10, 10, 10]`.\nAttachment: ~/.openclaw/workspace/screenshots/bug-fix-example.png",
+      "pass": true,
+      "detail": "pointed out: \\bbase\\b"
+    },
+    {
+      "taskId": "hard-review-map-parseint",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 5520,
+      "output": "**Bug:** `parseInt` recebe o índice do array como segundo parâmetro (base numérica), causando `parseInt('10', 0)` → 10, `parseInt('10', 1)` → `NaN`, `parseInt('10', 2)` → 2.\n\n**Correção:** Use `nums.map(Number)` ou `nums.map(s => parseInt(s, 10))`.",
+      "pass": true,
+      "detail": "pointed out: \\bbase\\b"
+    },
+    {
+      "taskId": "hard-review-map-parseint",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 8513,
+      "output": "O bug é que `map` passa o índice como segundo argumento, então `parseInt` recebe o índice como base, convertendo '10' como hexadecimal (base 0 e 1) resultando em `NaN`, não 10.\n\nPara corrigir, use uma função de transformação explícita:\n```js\nconst nums = ['10', '10', '10'].map(Number); // [10, 10, 10]\n```",
+      "pass": true,
+      "detail": "pointed out: \\bbase\\b"
+    },
+    {
+      "taskId": "hard-review-map-parseint",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7290,
+      "output": "A função `parseInt` recebe três argumentos do `map`: o valor, o índice e o array. O segundo argumento é tratado como a base (radix), então `'10'` com índice 0 vira `10`, mas com índice 1 e 2 a base vira 1 e 2 respectivamente, resultando em `[1, 2, 2]` em vez de `[10, 10, 10]`.",
+      "pass": true,
+      "detail": "pointed out: radix"
+    },
+    {
+      "taskId": "hard-review-map-parseint",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 16061,
+      "output": "O bug é que `map` passa o índice como segundo argumento a `parseInt`, que interpreta o índice (0, 1, 2) como a base numérica. `parseInt('10', 0)` retorna `NaN` (base inválida), `parseInt('10', 1)` retorna `NaN` (base inválida), e `parseInt('10', 2)` retorna `2` (binário 10 = decimal 2). Resultado: `[NaN, NaN, 2]` em vez de `[10, 10, 10]`.",
+      "pass": true,
+      "detail": "pointed out: \\bbase\\b"
+    },
+    {
+      "taskId": "hard-review-map-parseint",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 70090,
+      "branchesMs": 15183,
+      "output": "O bug é que o `map` passa o índice como radix ao `parseInt`, falhando em índices > 0 (base 1 é inválida).\nOptei por Claude/Hermes, pois radix 1 é inválido ao invés de retornar 1, corrigindo os valores errados dos outros.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 7142,
+          "dismissed": false,
+          "output": "O bug: `map` passa o índice como segundo argumento, então `parseInt('10', 1)` converte como base 1 (inválida), retornando `NaN`.\nResultado atual: `[NaN, NaN, NaN]` em vez de `[10, 10, 10]`.\nAttachment: ~/.openclaw/workspace/attachments/1765012804068-13.png",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 6920,
+          "dismissed": false,
+          "output": "Bug: `map` passa o índice como segundo parâmetro, e `parseInt` o interpreta como a base radix — causando `parseInt('10', 1) = NaN` e `parseInt('10', 2) = 2`.\n\nSolução: use `(n) => parseInt(n, 10)` ou `Number` no lugar de `parseInt`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7676,
+          "dismissed": false,
+          "output": "O bug é que `parseInt` recebe o índice como segunda argumentos da função `map`, então `parseInt('10', 0)` retorna `10`, mas `parseInt('10', 1)` interpreta como base numérica e retorna 1.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 7037,
+          "dismissed": false,
+          "output": "O bug é que `map` passa o índice como segundo argumento ao `parseInt`, que o interpreta como base numérica (radix). Como o índice varia (0, 1, 2), a conversão falha: `parseInt('10', 0)` usa decimal mas `parseInt('10', 1)` é inválido (radix 1 é inválido), resultando em `NaN`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: radix"
+    },
+    {
+      "taskId": "hard-review-remove-iterando",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6798,
+      "output": "BUG: modifica a lista durante o loop, pulando elementos (o índice pula o próximo item).\nExemplo: `remover_pares([2, 4, 6])` retorna `[4, 6]` (o 2 é removido, mas o 4 é ignorado).\nAttachment: ~/.openclaw/workspace/solutions/2026-12-06_bug_remover_pares.png",
+      "pass": true,
+      "detail": "pointed out: \\bpula"
+    },
+    {
+      "taskId": "hard-review-remove-iterando",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4468,
+      "output": "**Bug:** A lista é modificada durante a iteração, fazendo com que alguns elementos pares não sejam verificados e removidos.\n\n**Exemplo:** `remover_pares([2, 4, 6])` retorna `[4]` em vez de `[]`, pois ao remover `2`, o índice `4` se move para `0` e o laço pula para o próximo.",
+      "pass": true,
+      "detail": "pointed out: durante a itera"
+    },
+    {
+      "taskId": "hard-review-remove-iterando",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7454,
+      "output": "O bug é que modificar a lista enquanto itera sobre ela causa elementos a serem pulados - pares subsequentes podem não ser removidos. A solução é iterar sobre uma cópia da lista (`for n in nums[:]`).",
+      "pass": true,
+      "detail": "pointed out: enquanto (itera|percorre)"
+    },
+    {
+      "taskId": "hard-review-remove-iterando",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6682,
+      "output": "O bug ocorre porque remover elementos de uma lista enquanto itera sobre ela com `for` pula elementos, fazendo com que números pares adjacentes não sejam removidos corretamente.",
+      "pass": true,
+      "detail": "pointed out: enquanto (itera|percorre)"
+    },
+    {
+      "taskId": "hard-review-remove-iterando",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15224,
+      "output": "O bug é que o código remove itens da lista enquanto itera sobre ela, pulando elementos: remover_pares([0,1,2,3]) retorna [1,3] em vez de [1,3,5] se houver mais.",
+      "pass": true,
+      "detail": "pointed out: enquanto (itera|percorre)"
+    },
+    {
+      "taskId": "hard-review-remove-iterando",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 32209,
+      "branchesMs": 17736,
+      "output": "O bug ocorre ao remover elementos enquanto itera sobre a lista, fazendo com que índices sejam pulados e elementos consecutivos não sejam removidos. Exemplo: `remover_pares([2,4,6])` retorna `[4]` em vez de `[]`.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6534,
+          "dismissed": false,
+          "output": "O bug: ao remover elementos durante a iteração, o índice é pulado, fazendo com que alguns pares não sejam removidos corretamente.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 6372,
+          "dismissed": false,
+          "output": "## Bug Identificado\n\n**O bug ocorre ao modificar a lista durante a iteração**, fazendo com que índices sejam reatribuídos e elementos consecutivos pares sejam pulados.\n\n```python\nremover_pares([2, 4, 6])  # Retorna [4] em vez de []\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 11360,
+          "dismissed": false,
+          "output": "O bug ocorre ao modificar a lista durante iteração, causando elementos a serem pulados (pares consecutivos não são todos removidos). Exemplo: `remover_pares([2,4,6])` retorna `[4]` em vez de `[]`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 9715,
+          "dismissed": false,
+          "output": "Bug: o código remove elementos durante iteração, fazendo pular o próximo item (ex: [2,4,6] retorna [6] ao invés de []). A lista deve ser iterada sobre uma cópia: `for n in nums[:]`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: enquanto (itera|percorre)"
+    },
+    {
+      "taskId": "hard-review-async-foreach",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6688,
+      "output": "O bug é que `forEach` com `async` não espera as promessas terminarem — `console.log` roda antes dos salvamentos.\n\nFix: use `Promise.all` com `map` ou `for...of`.",
+      "pass": true,
+      "detail": "pointed out: for\\.\\.\\.of"
+    },
+    {
+      "taskId": "hard-review-async-foreach",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 5050,
+      "output": "**Bug:** O `async` dentro do `forEach` cria promessas que não são esperadas pelo código.\n\n**Consequência:** O `console.log` é executado antes que todos os `salvar()` terminem, pois a função retorna imediatamente.",
+      "pass": true,
+      "detail": "pointed out: forEach.{0,40}(ignora|n[ãa]o)"
+    },
+    {
+      "taskId": "hard-review-async-foreach",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 8096,
+      "output": "O bug: o `forEach` não espera os promises serem resolvidos antes de continuar. O `console.log` pode ser executado antes de todos os itens serem salvos.",
+      "pass": true,
+      "detail": "pointed out: n[ãa]o (espera|aguarda)"
+    },
+    {
+      "taskId": "hard-review-async-foreach",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7380,
+      "output": "O `forEach` não aguarda que os `async` completos terminem antes do `console.log` ser executado, pois não há `await` em volta de `Promise.all()` ou similar. O log \"todos salvos\" será emitido antes de todas as iterações terminarem.",
+      "pass": true,
+      "detail": "pointed out: Promise\\.all"
+    },
+    {
+      "taskId": "hard-review-async-foreach",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15649,
+      "output": "O `console.log` roda antes dos `await` dos `itens` — `forEach` não espera a Promise async terminar.",
+      "pass": true,
+      "detail": "pointed out: n[ãa]o (espera|aguarda)"
+    },
+    {
+      "taskId": "hard-review-async-foreach",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 19222,
+      "branchesMs": 12427,
+      "output": "O `forEach` não aguarda as promises assíncronas, então o log exibe antes de todos os itens serem salvos. Corrija usando `Promise.all` com `map`.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6383,
+          "dismissed": false,
+          "output": "A função retorna antes dos `salvar()` concluírem porque o `forEach` não espera os `async` terminarem. Falta esperar a Promise array com `await Promise.all()`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4614,
+          "dismissed": false,
+          "output": "O `forEach` não aguarda as promessas assíncronas terminarem, então o `console.log` é executado antes que `salvarTodos()` complete.\n\n**Correção:** Substituir `forEach` por `Promise.all` com `map`:\n```js\nawait Promise.all(itens.map(async (item) => salvar(item)));\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7809,
+          "dismissed": false,
+          "output": "O bug é que a função retorna imediatamente antes dos saves assíncronos completarem, pois `forEach` não espera as promessas. Use `Promise.all()` para garantir que todos os itens sejam salvos antes de prosseguir.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 4163,
+          "dismissed": false,
+          "output": "O `forEach` não espera os Promises assíncronos terminarem, então o `console.log` é impresso antes de todos os itens serem salvos.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: Promise\\.all"
+    },
+    {
+      "taskId": "hard-review-mes-date",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6906,
+      "output": "O mês é 0-indexado (0=jan, 11=dez); `12` corresponde a janeiro de 2027, não dezembro de 2026.\nAttachment: ~/.openclaw/workspace/attachments/image_1765014613914_0.png",
+      "pass": true,
+      "detail": "pointed out: \\b11\\b"
+    },
+    {
+      "taskId": "hard-review-mes-date",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4755,
+      "output": "**Bug:** Mês está zero-indexado (12 = janeiro, não dezembro). Deveria ser `new Date(2026, 11, 25)`.",
+      "pass": true,
+      "detail": "pointed out: \\b11\\b"
+    },
+    {
+      "taskId": "hard-review-mes-date",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7714,
+      "output": "O bug é que meses em JavaScript são 0-indexados, então `12` representa dezembro de 2027, não dezembro de 2026. O código correto seria `new Date(2026, 11, 25)`.",
+      "pass": true,
+      "detail": "pointed out: \\b11\\b"
+    },
+    {
+      "taskId": "hard-review-mes-date",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7349,
+      "output": "O bug é que o mês 12 em JavaScript representa janeiro de 2027 (os meses são zero-indexados: 0=janeiro, 11=dezembro), criando a data em 25/01/2027 em vez de 25/12/2026.\n\nCorreção: use `new Date(2026, 11, 25)`.",
+      "pass": true,
+      "detail": "pointed out: \\b11\\b"
+    },
+    {
+      "taskId": "hard-review-mes-date",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 20685,
+      "output": "Bug: mês 12 é janeiro de 2027 (JavaScript usa 0-indexado: 0=jan, 11=dez).\n\nCorreção: `new Date(2026, 11, 25)`",
+      "pass": true,
+      "detail": "pointed out: \\b11\\b"
+    },
+    {
+      "taskId": "hard-review-mes-date",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 20775,
+      "branchesMs": 13588,
+      "output": "**Bug:** Mês 12 é janeiro de 2027, pois meses em JavaScript são zero-indexados (0=jan, 11=dez).\n\n**Correção:** Use `new Date(2026, 11, 25)` para criar 25 de dezembro de 2026.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6618,
+          "dismissed": false,
+          "output": "Bug: mês 12 é janeiro, não dezembro.\n`new Date(ano, mes, dia)` usa zero-based indexing para meses (0=jan, 11=dez).\nAttachment: ~/.openclaw/workspace/natal.png",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4465,
+          "dismissed": false,
+          "output": "**Bug:** Em JavaScript, os meses são zero-indexados (0=jan, 11=dez), então `12` refere-se a **janeiro de 2027**, não dezembro de 2026.\n\n**Correção:** Use `new Date(2026, 11, 25)` para criar 25 de dezembro de 2026.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 9116,
+          "dismissed": false,
+          "output": "O bug é que meses em JavaScript são zero-indexados (0-11), então `12` representa dezembro de **2027**, não 2026.\n\nPara dezembro de 2026, use `new Date(2026, 11, 25)`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 5503,
+          "dismissed": false,
+          "output": "Bug: meses em JavaScript são indexados de 0 a 11, então `12` representa janeiro de 2027, não dezembro.  \nO código cria 25 de janeiro de 2027 em vez de 25 de dezembro de 2026.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: \\b11\\b"
+    },
+    {
+      "taskId": "hard-review-sql-null",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6305,
+      "output": "A consulta usa `= NULL` que retorna falso em SQL; o correto é `IS NULL`. Isso causa 0 resultados mesmo para emails nulos.",
+      "pass": true,
+      "detail": "pointed out: IS NULL"
+    },
+    {
+      "taskId": "hard-review-sql-null",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4804,
+      "output": "O bug é que **`= NULL` nunca retorna verdadeiro em SQL**, pois `NULL` representa um valor desconhecido e qualquer comparação com `=` resulta em `NULL`.\n\nUse **`WHERE email IS NULL`** para verificar corretamente se o campo é nulo.",
+      "pass": true,
+      "detail": "pointed out: IS NULL"
+    },
+    {
+      "taskId": "hard-review-sql-null",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7465,
+      "output": "A consulta `WHERE email = NULL` nunca retorna resultados porque, em SQL, comparações com `NULL` sempre resultam em `UNKNOWN` (falso).\n\nPara corrigir, use `WHERE email IS NULL`, que verifica a ausência de valor corretamente.",
+      "pass": true,
+      "detail": "pointed out: IS NULL"
+    },
+    {
+      "taskId": "hard-review-sql-null",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 7008,
+      "output": "O bug é que a comparação com NULL deve usar `IS NULL`, pois `=` sempre retorna UNKNOWN (falso) quando um lado é NULL, devido à lógica de três valores do SQL.",
+      "pass": true,
+      "detail": "pointed out: IS NULL"
+    },
+    {
+      "taskId": "hard-review-sql-null",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15412,
+      "output": "O bug é que `email = NULL` nunca retorna resultados porque qualquer comparação com NULL produz UNKNOWN, não TRUE; deve-se usar `IS NULL`.",
+      "pass": true,
+      "detail": "pointed out: IS NULL"
+    },
+    {
+      "taskId": "hard-review-sql-null",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 18533,
+      "branchesMs": 12758,
+      "output": "**Bug:** `=` não funciona com `NULL` em SQL — retorna `UNKNOWN` em vez de `true` ou `false`.\n\n**Correção:** Use `SELECT * FROM clientes WHERE email IS NULL;`",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6435,
+          "dismissed": false,
+          "output": "O bug é que `NULL` nunca é igual a nada usando `=`; compare com `IS NULL`.\nUse: `SELECT * FROM clientes WHERE email IS NULL;`\nAttachment: ~/.openclaw/workspace/solution.png",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4807,
+          "dismissed": false,
+          "output": "**Bug:** `=` não funciona com `NULL` em SQL — retorna `NULL` em vez de `true` ou `false`.\n\n**Correção:** Use `IS NULL`:\n```sql\nSELECT * FROM clientes WHERE email IS NULL;\n```",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7205,
+          "dismissed": false,
+          "output": "A consulta retorna zero linhas porque `NULL = NULL` é sempre `UNKNOWN` no SQL; use `WHERE email IS NULL` para testar valores nulos.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 6322,
+          "dismissed": false,
+          "output": "O bug é que `email = NULL` nunca retorna verdadeiro porque NULL é indeterminado; o correto é usar `email IS NULL`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: IS NULL"
+    },
+    {
+      "taskId": "hard-review-regex-global",
+      "kind": "review",
+      "mode": "openclaw",
+      "status": "done",
+      "error": "",
+      "durationMs": 6607,
+      "output": "O bug é o uso da flag `g` em um regex com `.test()`: após o primeiro match bem-sucedido, o `lastIndex` é alterado e chamadas subsequentes no mesmo string falham.\n\nRemove a flag `g` ou usa `^[\\d]+$` (sem `g`) para correção.",
+      "pass": true,
+      "detail": "pointed out: lastIndex"
+    },
+    {
+      "taskId": "hard-review-regex-global",
+      "kind": "review",
+      "mode": "claude",
+      "status": "done",
+      "error": "",
+      "durationMs": 4279,
+      "output": "**Bug:** O regex com flag `g` mantém estado interno (`lastIndex`), então `.test()` na segunda chamada retorna `false` pois a posição já avançou para o final do padrão.\n\n**Solução:** Remova a flag `g` → `const soDigitos = /^\\d+$/;`.",
+      "pass": true,
+      "detail": "pointed out: lastIndex"
+    },
+    {
+      "taskId": "hard-review-regex-global",
+      "kind": "review",
+      "mode": "codex",
+      "status": "done",
+      "error": "",
+      "durationMs": 7597,
+      "output": "O bug está no uso do regex com flag `g` e `test()` que mantém estado interno em `lastIndex`, fazendo com que chamadas alternadas retornem `true/false`.\n\nRemova a flag `g` ou use `exec()` com verificação de `null`.",
+      "pass": true,
+      "detail": "pointed out: lastIndex"
+    },
+    {
+      "taskId": "hard-review-regex-global",
+      "kind": "review",
+      "mode": "hermes",
+      "status": "done",
+      "error": "",
+      "durationMs": 6874,
+      "output": "O bug é que a expressão regular usa a flag `g` com `test()`, que mantém o estado `lastIndex` entre chamadas — a segunda chamada em uma string diferente sempre falha após a primeira ter avançado o índice. Remova a flag `g` ou use `exec()` em vez de `test()`.",
+      "pass": true,
+      "detail": "pointed out: lastIndex"
+    },
+    {
+      "taskId": "hard-review-regex-global",
+      "kind": "review",
+      "mode": "hermes-padrao",
+      "status": "done",
+      "error": "",
+      "durationMs": 15745,
+      "output": "A flag `g` torna a regex global, fazendo `test()` manter estado interno em `lastIndex`. Chamar `valido('123')` duas vezes: a primeira encontra match e avança `lastIndex`; a segunda começa dali, falha e reseta para 0, causando comportamento inconsistente.",
+      "pass": true,
+      "detail": "pointed out: lastIndex"
+    },
+    {
+      "taskId": "hard-review-regex-global",
+      "kind": "review",
+      "mode": "cascade",
+      "status": "done",
+      "error": "",
+      "durationMs": 18999,
+      "branchesMs": 13869,
+      "output": "O bug está na flag `g` (global) que altera o `lastIndex` entre chamadas de `test()`. Na segunda chamada, o teste começa da posição anterior e falha inconsistente.",
+      "synthesized": true,
+      "selectedBy": "synthesis",
+      "escalated": true,
+      "hedged": true,
+      "branches": [
+        {
+          "agent": "openclaw",
+          "status": "done",
+          "durationMs": 6731,
+          "dismissed": false,
+          "output": "O bug está no uso da regex com a flag `g`: após a primeira chamada, o índice interno `lastIndex` da regex fica no final da string, fazendo `test()` retornar `false` nas chamadas subsequentes.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "claude",
+          "status": "done",
+          "durationMs": 4961,
+          "dismissed": false,
+          "output": "Bug: O flag `g` (global) mantém o estado `lastIndex` entre chamadas de `test()`.\n\nNa segunda chamada, `lastIndex` está diferente de 0, fazendo o teste falhar inconsistente.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "no expression to run"
+          },
+          "pass": true
+        },
+        {
+          "agent": "codex",
+          "status": "done",
+          "durationMs": 7936,
+          "dismissed": false,
+          "output": "O bug é o uso da flag `g` (global) com `RegExp.prototype.test()`, que mantém estado interno em `lastIndex`. A primeira chamada retorna `true` e avança `lastIndex`, então a segunda chamada começa dessa posição e retorna `false`.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        },
+        {
+          "agent": "hermes",
+          "status": "done",
+          "durationMs": 6771,
+          "dismissed": false,
+          "output": "O bug é o uso da flag `g` com `test()` em regex global: após a primeira chamada bem-sucedida, a propriedade `lastIndex` é alterada e as chamadas subsequentes começam a buscar a partir dessa posição, fazendo com que o teste falhe em strings já validadas.",
+          "verify": {
+            "pass": false,
+            "skipped": true,
+            "detail": "code or long answer; expression not compared"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "detail": "pointed out: lastIndex"
+    }
+  ]
+}

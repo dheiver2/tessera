@@ -11,5 +11,6 @@ try {
   const r = await runCodemode(prompt.trim(), { chat });
   if (!r.answer) { console.error('codemode: no final answer'); process.exit(1); }
   process.stdout.write(`${r.answer}\n`);
-  console.error(`codemode: turns=${r.turns} runs=${r.runs}`);
+  // Evidência para a Tessera: quantas vezes o código rodou na sandbox antes da resposta.
+  console.error(`tessera: ran-code=${r.runs} turns=${r.turns}`);
 } catch (e) { console.error(`codemode: ${e.message}`); process.exit(1); }
