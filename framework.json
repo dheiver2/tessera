@@ -39,6 +39,9 @@
   },
   "harness": {
     "claudeTools": "Bash,Read,Write,Edit",
-    "codexSandbox": "workspace-write"
+    "codexSandbox": "workspace-write",
+    "hermesIgnoreRules": true,
+    "hermesToolsets": "terminal,file,code_execution",
+    "hermesMaxTokens": 4096
   }
 }

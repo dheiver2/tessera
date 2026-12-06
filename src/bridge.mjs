@@ -6,6 +6,9 @@ import { mkdirSync, mkdtempSync, rmSync, statSync, readFileSync, writeFileSync, 
 import { join, delimiter, isAbsolute } from 'node:path';
 import { homedir } from 'node:os';
 import { randomBytes } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const CODEMODE_BIN = fileURLToPath(new URL('../bin/codemode-agent.mjs', import.meta.url));
 
 const newId = () => `${Date.now().toString(36)}-${randomBytes(3).toString('hex')}`;
 const expandHome = (p) => (p?.startsWith('~/') ? join(homedir(), p.slice(2)) : p);
@@ -110,11 +113,29 @@ export function buildCommand(agent, prompt, { provider = null, agentId, timeoutM
       return { bin: 'openclaw', args, env, input: '' };
     }
     case 'hermes': {
+      // Hermes enxuto: só as ferramentas de terminal, arquivo e código, sem memória, SOUL e
+      // skills injetadas, e teto de saída. Motivo (22/nov/2026): cada tarefa era uma chamada com
+      // ~17,2 mil tokens (19 ferramentas, a maior parte sem uso aqui, e o perfil pessoal da
+      // memória indo ao gateway) e max_tokens 65.536; o backend antigo levava ~80 s. Enxuto, o
+      // pedido cai 72% (~4,9 mil tokens). Tudo por opção de linha de comando: o config.yaml do
+      // usuário não muda.
       const args = ['chat', '-Q'];
+      if (harness.hermesIgnoreRules) args.push('--ignore-rules');
+      if (harness.hermesToolsets) args.push('-t', harness.hermesToolsets);
+      if (harness.hermesMaxTokens) env.HERMES_MAX_TOKENS = String(harness.hermesMaxTokens);
       if (provider?.hermesProvider) args.push('--provider', provider.hermesProvider);
       if (model) args.push('-m', model);
       args.push('-q', prompt);
       return { bin: 'hermes', args, env, input: '' };
+    }
+    case 'codemode': {
+      // Agente próprio da Tessera: o modelo responde rodando JavaScript na sandbox local
+      // (ideia do Code Mode da Cloudflare, sem Cloudflare). Fala direto com o gateway.
+      if (!provider?.baseUrl) throw new Error('codemode needs a gateway (provider)');
+      return {
+        bin: process.execPath, args: [CODEMODE_BIN], input: prompt,
+        env: { ...env, TESSERA_BASE_URL: provider.baseUrl, TESSERA_KEY_ENV: provider.keyEnv, TESSERA_MODEL: model ?? '', TESSERA_MODEL_PARAMS: JSON.stringify(provider.microParams ?? {}) },
+      };
     }
     default:
       throw new Error(`agente sem modo headless: ${agent}`);
@@ -757,7 +778,7 @@ export async function cascade({
 
 // ---------------------------------------------------------------------------
 // Which agents can actually run here: a TESSERA_<AGENT>_CMD override or the CLI on PATH.
-const AGENT_BIN = { claude: 'claude', codex: 'codex', openclaw: 'openclaw', hermes: 'hermes' };
+const AGENT_BIN = { claude: 'claude', codex: 'codex', openclaw: 'openclaw', hermes: 'hermes', codemode: process.execPath };
 
 export function onPath(bin, env = process.env) {
   if (!bin) return false;
