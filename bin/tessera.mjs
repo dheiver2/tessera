@@ -30,7 +30,9 @@ const gatewayLabel = () => (PROVIDER ? PROVIDER.name : "each agent's own");
 // Agents to run: --agents as given; otherwise the configured ones that are installed here.
 function pickAgents(explicit, configured) {
   if (explicit) return explicit.split(',').map((s) => s.trim()).filter(Boolean);
-  const { ok, missing } = availableAgents(configured ?? ALL_AGENTS);
+  // codemode fala direto com o gateway: sem gateway, fica de fora (e o rápido passa ao próximo).
+  const wanted = (configured ?? ALL_AGENTS).filter((a) => a !== 'codemode' || PROVIDER);
+  const { ok, missing } = availableAgents(wanted);
   if (missing.length) console.error(`note: skipping ${missing.join(', ')} (not installed). Run "tessera doctor" for details.`);
   if (ok.length === 0) throw new Error('none of claude, codex, openclaw, hermes is installed. Install at least one agent CLI (two or more for fanout).');
   return ok;
@@ -169,7 +171,7 @@ try {
       agents: useCascade ? [fast, ...agents.filter((a) => a !== fast)] : agents,
       fast,
       fastDeadlineMs: Number(cfg.fastDeadlineSeconds ?? 120) * 1000,
-      hedgeMs: Number(value('--hedge') ?? cfg.hedgeSeconds ?? 20) * 1000,
+      hedgeMs: Number(value('--hedge') ?? cfg.hedgeSeconds ?? 20) * 1000, fastSelfChecks: Boolean(cfg.fastSelfChecks),
       budgetMs: Number(value('--budget') ?? cfg.budgetSeconds ?? 0) * 1000,
       synthesizer: synth,
       agentId: value('--agent-id'),
@@ -245,7 +247,7 @@ try {
         roles: flag('--roles') ? (cfg.roles ?? DEFAULT_ROLES) : null,
         fast: agents.includes(cfg.fast) ? cfg.fast : agents[0],
         fastDeadlineMs: Number(cfg.fastDeadlineSeconds ?? 120) * 1000,
-        hedgeMs: Number(value('--hedge') ?? cfg.hedgeSeconds ?? 20) * 1000,
+        hedgeMs: Number(value('--hedge') ?? cfg.hedgeSeconds ?? 20) * 1000, fastSelfChecks: Boolean(cfg.fastSelfChecks),
         budgetMs: Number(value('--budget') ?? cfg.budgetSeconds ?? 0) * 1000,
       },
       onResult: (r) => console.log(`  ${r.pass ? '✓' : '✗'} ${r.taskId.padEnd(24)} ${r.mode.padEnd(9)} ${((r.durationMs ?? 0) / 1000).toFixed(1).padStart(6)}s  ${r.detail}${r.status !== 'done' ? `  [${r.status}: ${(r.error ?? '').slice(0, 80)}]` : ''}`),

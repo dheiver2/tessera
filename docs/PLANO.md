@@ -225,6 +225,18 @@ Troca "um modelo escolhe" por "o resultado se prova".
   - Essas passadas não foram na mesma rodada do Claude. As rodadas 2 e 3 comparam todos juntos, inclusive a cascata com o codemode como agente rápido.
 - **Critérios fixados antes:** `~/.tessera/ab7-titan/criterios.md`. Os dados de cada rodada também estão em `~/.tessera/ab7-titan/`.
 
+**Veredito das rodadas 1 a 5 no titan** (06/dez; critérios em `~/.tessera/ab7-titan/criterios.md`):
+- **codemode × Claude Code (rodadas 2 a 5):** 119 × 105 acertos. Tarefa a tarefa: 22 vitórias e 8 derrotas (teste dos sinais, p = 0,016). É a primeira vitória estatisticamente clara do projeto. O custo é a latência: p95 de 44 a 64 s, contra 14 a 29 s do Claude.
+- **codemode × cascata v4 (rodadas 2 a 5):** 119 × 107; 20 vitórias e 8 derrotas, p = 0,036.
+- **Cascata v4:** não cumpriu a meta em nenhuma das 5 rodadas.
+- **Cascata + codemode corrigida** (`fastSelfChecks`: espera o codemode e devolve direto a resposta que ele executou):
+  - Rodada 4: 30, contra 28 do codemode e 27 do Claude. Cumpriu a meta.
+  - Rodada 5: 29, contra 30 do codemode e 26 do Claude. Não cumpriu.
+  - Nas duas rodadas: 59 × 58 do codemode sozinho, um empate (3 vitórias e 2 derrotas); 59 × 53 do Claude, com p = 0,18.
+  - Pelo critério fixado antes, ainda não passou.
+- **Conclusão:** quem ganha do Claude é o codemode. A cascata em volta dele ainda não acrescenta nada medível.
+- **Bateria de testes:** a sandbox não tem rede, processos filhos, escrita em disco nem variáveis de ambiente. O bug do gateway no codemode está corrigido, com retentativa. São 131 testes.
+
 **Plano para virar inovação** (cada fase com critério de sucesso e de parada fixados antes):
 - **Fase 0:** linha de base no titan, três rodadas, e busca formal de trabalhos parecidos. Em andamento.
 - **Fase 1:** escolher o agente por tarefa, com chance de acerto calibrada (Brier), em vez da ordem fixa. Na rodada 1, código ficaria com o Claude e perguntas com o codemode.

@@ -15,17 +15,18 @@
   },
   "fanout": {
     "agents": [
-      "openclaw",
+      "codemode",
       "claude",
       "codex",
+      "openclaw",
       "hermes"
     ],
     "synthesizer": "claude",
     "mode": "cascade",
-    "fast": "openclaw",
+    "fast": "codemode",
     "autoVerify": true,
     "fastDeadlineSeconds": 120,
-    "hedgeSeconds": 20,
+    "hedgeSeconds": 0,
     "budgetSeconds": 150,
     "microAgent": "openclaw",
     "deadlineSeconds": 120,
@@ -35,7 +36,8 @@
     "quorum": 2,
     "graceSeconds": 15,
     "maxCharsPerBranch": 6000,
-    "maxWaitAfterFirstSeconds": 30
+    "maxWaitAfterFirstSeconds": 30,
+    "fastSelfChecks": true
   },
   "harness": {
     "claudeTools": "Bash,Read,Write,Edit",

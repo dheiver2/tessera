@@ -31,7 +31,7 @@ same configuration, the same task in parallel, and the answer that **proves itse
 
 ## 📌 In one sentence
 
-Tessera **does not replace** your agents: it calls the CLIs you already have installed, **each with the best of its own harness** (Claude Code runs commands in its sandbox, Codex writes in its own folder). The fastest agent answers first; if its answer **passes the tests**, that is the result and nobody else runs. Otherwise the others join and Tessera returns the first answer that passes, or the one most of them agree on (for code: the same outputs on the same inputs). It only asks a model to synthesize when there is no other way to decide, and every task fits in a 150 s budget.
+Tessera answers with **evidence**: its own agent, **codemode**, runs code in a local sandbox to check an answer before giving it, and the CLI agents you already have (Claude Code, Codex, OpenClaw, Hermes) step in only when that check is not enough, **each with the best of its own harness**. On the same model, codemode beat Claude Code on 22 tasks and lost 8 over four rounds (p = 0.016). If the first answer **passes the tests**, or codemode ran code and nothing external can check it, that is the result and nobody else runs. Otherwise the others join and Tessera returns the first answer that passes, or the one most of them agree on (for code: the same outputs on the same inputs). It only asks a model to synthesize when there is no other way to decide, and every task fits in a 150 s budget.
 
 <table>
 <tr>
@@ -50,10 +50,11 @@ Tessera **does not replace** your agents: it calls the CLIs you already have ins
 ## 🚦 Current status
 
 > [!IMPORTANT]
-> **v4 (Nov 7, 2026), with every agent running on the best of its own harness, is tied with Claude Code alone: over two rounds on the same 30 hard tasks, the cascade got 49 right and Claude 48.** The first round went to the cascade (25 vs. 23), the second to Claude (25 vs. 24); task by task, the cascade beat Claude 6 times and lost 5. It answered 59 of the 60 tasks. Latency is the weak point: the cascade's p95 is the 150 s budget, 2.8× Claude's in the first round (55 s) and 1.5× in the second (100 s).
+> **codemode, Tessera's own agent, beats Claude Code on the same model (Dec 6, 2026, `mangaba-titan`).** Over four rounds of the 33 hard tasks, codemode got 119 right and Claude Code 105. Task by task, codemode won 22 and lost 8 (sign test p = 0.016), the first clear win in this project. It also beat the v4 cascade, 119 vs. 107 (p = 0.036). It is slower: p95 of 44 to 64 s, against 14 to 29 s for Claude. The new default cascade, which waits for codemode and returns its executed answer directly, tied with codemode alone (59 vs. 58 over two rounds): the cascade around it does not add anything measurable yet. Details in [measured results](#-measured-results).
 
 > [!NOTE]
-> **Re-measuring on `mangaba-titan` (Dec 2026, in progress).** The model behind the rounds above (`mangaba-agente-rapido`) was retired from the gateway on Nov 18, so they cannot be reproduced. On `mangaba-titan`, round 1 of 3 (33 tasks): Claude Code alone 29, the v4 cascade 29 (p95 43 s vs. 21 s). Tessera's own new agent, **codemode** ([below](#-codemode-tesseras-own-agent)), got 31 and 30 of 33 in two separate passes, with every question and review right. Those passes did not run in the same round as Claude, so they are not yet a result: rounds 2 and 3, with every agent and both cascades in the same round, are running.
+> **Before (v4, Nov 7, 2026, on a model since retired):** with every agent running on the best of its own harness, the cascade was tied with Claude Code alone: over two rounds on the same 30 hard tasks, the cascade got 49 right and Claude 48.** The first round went to the cascade (25 vs. 23), the second to Claude (25 vs. 24); task by task, the cascade beat Claude 6 times and lost 5. It answered 59 of the 60 tasks. Latency is the weak point: the cascade's p95 is the 150 s budget, 2.8× Claude's in the first round (55 s) and 1.5× in the second (100 s).
+
 
 | Part | Status | Evidence |
 |:---|:---:|:---|
@@ -65,9 +66,9 @@ Tessera **does not replace** your agents: it calls the CLIs you already have ins
 | Each agent on the best of its harness | ✅ | Claude Code runs commands in its sandbox (writes outside its folder are blocked), Codex runs with `workspace-write`, each agent gets its own folder and code it writes to files reaches its answer. On the same 30 tasks, Codex went from a mean of 17.2 over 6 rounds to 22, and Claude answered all 30 |
 | Claude Code · Codex · OpenClaw | ✅ | p50 of 9 to 13 s in the latest round |
 | Hermes | ✅ | Runs lean in Tessera: terminal, file and code tools only, no memory or skills in the prompt, output capped. The request shrank 72% (17.2k → 4.9k tokens) and the user's personal profile no longer goes to the gateway. On `mangaba-titan`: 23 of 33 lean vs. 24 default, p50 7 s vs. 16 s |
-| codemode, Tessera's own agent | 🧪 | One tool: run JavaScript in the local sandbox. 31 and 30 of 33 in two passes on `mangaba-titan`; same-round comparison in progress |
-| **Tessera better than each agent** | ⚠️ | v4: 49 vs. 48 (Claude) over two rounds on the same 30 tasks, a tie; v1: 26.8 vs. 25.7 over 6 rounds. Not a clear win. See [results](#-measured-results) |
-| p95 latency ≤ 1.5× the best agent | ❌ | v4: the 150 s budget, 2.8× Claude's p95 in the first round (55 s) and 1.5× in the second (100 s), just over the target. v1 was within 1.5× in 4 of 6 rounds, against agents without tools |
+| codemode, Tessera's own agent | ✅ | One tool: run JavaScript in the local sandbox (no network, files, child processes or environment). 119 vs. 105 for Claude Code over four rounds, 22 task wins and 8 losses (p = 0.016) |
+| **Tessera better than each agent** | ✅ / ⚠️ | codemode beats Claude Code (p = 0.016) and the v4 cascade (p = 0.036). The cascade around codemode ties with codemode alone (59 vs. 58). See [results](#-measured-results) |
+| p95 latency ≤ 1.5× the best agent | ⚠️ | The default cascade stays within 1.5× of codemode's p95 (64 s vs. 66 s in round 4, 51 s vs. 72 s in round 5), but codemode is itself 2 to 3× slower than Claude Code at p95 |
 
 ---
 
@@ -225,8 +226,8 @@ The `--verify` command receives the answer on **stdin** and the agent name in `T
 | `--max-concurrent n` | `2` | how many agents call the model at the same time; the rest wait in line |
 | `--no-provider` | — | ignore any configured gateway for this run |
 | `--no-cascade` | cascade on | run every agent at once instead of the fast agent first (its answer counts as a vote if the others are needed) |
-| `--fast name` | `openclaw` | the fast agent for the cascade |
-| `--hedge s` | `20` | how long the fast agent runs alone; after that the others start and it keeps running as one more branch |
+| `--fast name` | `codemode` (with a gateway; otherwise the first agent installed) | the fast agent for the cascade |
+| `--hedge s` | `0` (wait for codemode) | how long the fast agent runs alone; after that the others start and it keeps running as one more branch. `0` waits for it to finish |
 | `--budget s` | `150` (`framework.json`) | total time per task, synthesis included; when it runs out, the best ready answer returns |
 | `--no-auto-verify` | on with a gateway | skip generated tests; by default, with no `--verify`, a micro-agent writes test cases from the task (passing them speeds the choice, failing them forces nothing) |
 | `--isolate` | off (always on in `eval`) | each agent runs in a new empty folder under `work/` in the root; code files it writes there are added to its answer, and the folder is removed afterwards |
@@ -235,7 +236,8 @@ The `--verify` command receives the answer on **stdin** and the agent name in `T
 <summary><b>🪶 Cascade and micro-agents</b></summary>
 
 - **Cascade** (default since Nov 6, 2026: `"mode": "cascade"` in `framework.json > fanout`; `--no-cascade` turns it off): one agent answers first. If it passes verification, that answer returns and no other agent starts. If not, the others run, and the fast answer already counts as a vote, so one agreeing agent decides.
-- **Hedge** (`hedgeSeconds`, 20 s; `--hedge`): if the fast agent has not answered by then, the others start and it keeps running as one more branch, holding one of the `maxConcurrent` slots. 20 s comes from the data: alone, OpenClaw answered 83% of the hard tasks within 20 s, and most of its later answers were wrong.
+- **Executed answers return directly** (`fastSelfChecks`, on by default with codemode as the fast agent): the cascade waits for codemode, and when it ran code (it reports how many runs on stderr, `tessera: ran-code=N`) and no external test applies, its answer is the result, with no vote or synthesis. When generated tests or `--verify` reject it, the others run as before. Why (Dec 6, 2026): in the cascade, a synthesis replaced codemode's computed answer with the others' wrong one, and a wrong answer that passed weak generated tests cancelled codemode while it was still running.
+- **Hedge** (`hedgeSeconds`, 0 with codemode first; 20 s before; `--hedge`): if the fast agent has not answered by then, the others start and it keeps running as one more branch, holding one of the `maxConcurrent` slots. 20 s comes from the data: alone, OpenClaw answered 83% of the hard tasks within 20 s, and most of its later answers were wrong.
 - **No wait when there is nothing to check:** with no verifier, or when the micro-agent found no reliable tests (questions and reviews, 19 of the 33 hard tasks), the fast answer can only be a vote, so the others start right away.
 - **Time budget** (`budgetSeconds`, 150 s; `--budget`): counted from the start of the task. Branches are cut when it runs out, and the synthesis only gets the time left. With less than 20 s left, there is no synthesis: the best ready answer returns, the one most agents gave and, on a tie, the one that passed the most generated tests.
 - **Micro-agent** (on by default when a gateway is configured, `"autoVerify": true`; `--no-auto-verify` turns it off): a short, single-purpose call straight to the gateway's `/chat/completions`, with no agent harness. It writes `{fn, cases:[{call, expect}]}` from the task, in parallel with the agents; answers run on those cases in the sandbox. Generated tests can be wrong, so they are *soft*: no answer passing them never forces a repair.
@@ -348,6 +350,24 @@ tessera eval --limit 5 --kind code --modes openclaw,tessera
 
 > Measured with all four agents on the same model (`mangaba-agente-rapido`) through one gateway (the author's Mangaba Router), so differences come only from each agent's harness. Synthesis by Claude. A single agent varies by up to 12 tasks between rounds (Hermes, 12 to 24 of the same 30), so compare means over several rounds and pair results by task.
 
+### 🧪 Hard set · codemode and the cascades on `mangaba-titan`, same round · Dec 6, 2026 · 5 rounds
+
+Every agent and the micro-agents on `mangaba-titan`, through a gateway key used only by Tessera (no rate-limit errors in any round). Criteria were written down before each run.
+
+| Mode | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Rounds 2–5 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 🧪 **codemode** | — | **31** | 30 | 28 | **30** | **119** |
+| cascade, codemode first (default) | — | — | — | **30** | 29 | 59 (rounds 4–5) |
+| cascade v4 | 29 | 29 | 25 | 25 | 28 | 107 |
+| claude | 29 | 23 | 29 | 27 | 26 | 105 |
+| openclaw | 23 | 23 | 26 | — | — | — |
+| hermes (default) | 24 | 24 | 25 | — | — | — |
+| codex | 24 | 23 | 21 | — | — | — |
+| hermes (lean) | 23 | 23 | 24 | — | — | — |
+
+> [!IMPORTANT]
+> **Verdict: codemode beats Claude Code; the cascade around it ties with it.** Task by task over rounds 2–5, codemode beat Claude Code 22 times and lost 8 (sign test p = 0.016), and the v4 cascade 20 to 8 (p = 0.036). It got every computable question right in every round (parseInt, sort, coercion, letter counts, dates). Before it tested its own edge cases it was weak on code (7 of 14); with them, 12 of 14. Its cost is time: p50 of 3 s, but p95 of 44 to 64 s against 14 to 29 s for Claude. The default cascade (codemode first, executed answers returned directly) met the goal in round 4 (30 vs. 28) and missed it in round 5 (29 vs. 30); over both, 59 vs. 58 for codemode alone. The v4 cascade never met it. Round 1 ran before codemode was in the round; codemode's first version got 26 there in a separate pass. Raw: `evals/resultados/2026-12-06T-titan-r1.json` to `-r5.json` and `-codemode-*.json`.
+
 ### 🧩 Hard set · v4, every agent on the best of its harness, same round · Nov 7, 2026 · 2 rounds
 
 What changed: each agent runs on the best of its own harness (its own empty folder; Claude Code with Bash, Read, Write and Edit inside its sandbox; Codex with `--sandbox workspace-write`; code written to files reaches the answer), code answers vote by behavior on the generated tests, and questions that quote a JavaScript expression are checked by running it (see [How Tessera decides](#-how-tessera-decides)). v1, the cascade measured in the six rounds below, ran in the same round for comparison.
@@ -408,7 +428,7 @@ Every step was kept only if it held up against the single agents in the same rou
 | Nov 7 | v4 measured again (all 33 tasks) | 24 vs. 25 for Claude on the first round's 30 tasks: 49 vs. 48 over both, a tie; p95 1.5× Claude's |
 | Nov 9 | Quoted JavaScript expressions are found in the question text, with no model call | On the four JavaScript questions, 4 runs each against v4: 15 of 16 right for both, p50 22 s → 12 s. On the answers recorded over 8 rounds, the three hard ones go from 16 to 23 of 24 |
 | Nov 22 | Lean Hermes: only the tools a coding task needs, no memory in the prompt, output capped | Request 72% smaller; Hermes had answered none of the 63 cascade tasks of v4 while using a fifth of the gateway's time. Its slowness came from how the old backend handled its 17k-token request |
-| Dec 6 | Re-measuring on `mangaba-titan`; codemode, Tessera's own agent | Round 1: Claude 29, cascade 29 of 33. codemode 26 of 33, then 31 and 30 after it started testing its own edge cases (code 7 → 12 of 14). Same-round rounds 2 and 3 in progress |
+| Dec 6 | codemode, Tessera's own agent; cascade with codemode first (`fastSelfChecks`); five rounds on `mangaba-titan` | codemode 119 vs. 105 for Claude Code over four rounds, p = 0.016; the cascade around it 59 vs. 58 for codemode alone |
 
 Every round in detail, with decision paths and the tasks won and lost: [`docs/RESULTS.md`](docs/RESULTS.md). Raw files: [`evals/resultados/`](evals/resultados/); aggregation script: [`evals/agregar.mjs`](evals/agregar.mjs).
 
@@ -510,7 +530,7 @@ OpenClaw keeps the tools set in `openclaw.json`. Hermes' own `config.yaml` is ne
 
 An agent with a single tool, `run_js`: the model writes a Node.js script, Tessera runs it in the local sandbox (`node --permission`: no files, no network, no child processes, no environment) and returns what it printed. Before answering, the agent computes the value a question asks for, and for code it runs every example in the task plus at least six tests of its own for the edge cases the task implies, fixing the code until they pass. After 8 turns it is asked for its final answer.
 
-The idea comes from Cloudflare's [Code Mode](https://developers.cloudflare.com/agents/tools/codemode/) (the model writes code instead of calling tools one by one), without Cloudflare: it runs on-premises, against the same gateway as the other agents. Add `"codemode"` to `fanout.agents` and a model in `models.codemode` to use it.
+The idea comes from Cloudflare's [Code Mode](https://developers.cloudflare.com/agents/tools/codemode/) (the model writes code instead of calling tools one by one), without Cloudflare: it runs on-premises, against the same gateway as the other agents. With a gateway it is the cascade's fast agent by default; its model comes from `models.codemode` in the provider. Without a gateway it is skipped. It reports how many times it ran code (`tessera: ran-code=N` on stderr), and a failed gateway call is retried once.
 
 ### 🔧 Change an agent's command
 
@@ -576,7 +596,7 @@ tessera tasks
 | ✅ | Latency: hedge, time budget, three-sample tests | Done: p95 is the 150 s budget, within 1.5× of the best agent in 4 of 6 rounds |
 | ✅ | v4: each agent on the best of its harness, code votes by behavior, quoted expressions are run | Done: 49 vs. 48 for Claude over two rounds, a tie |
 | ⏭️ | Beat Claude with its tools, now the fastest and most accurate single agent (p50 9 s), by more than the noise between rounds, with p95 within 1.5× of Claude's | Next |
-| 🔄 | Three same-round rounds on `mangaba-titan`, with codemode alone and as the cascade's fast agent | In progress |
+| ✅ | Same-round rounds on `mangaba-titan`, with codemode alone and as the cascade's fast agent | Done: codemode beats Claude Code (p = 0.016); the cascade ties with codemode |
 | ⏭️ | Pick the agent per task with calibrated odds (codemode answered every question; Claude is best on code) | Next |
 | ⏭️ | Hermes: 17 timeouts in the first v4 round and 3 in the second; find the cause | Next |
 | ⏭️ | Stricter majority (no 2 × 2 ties) and a check on single answers | Later |
@@ -611,7 +631,7 @@ tessera/
 ├── examples/                gateway configuration example
 ├── docs/                    PLANO.md (phased plan) · RESULTS.md (every round)
 ├── .github/workflows/       tests on Node 22 and 24 on every push
-└── test/                    121 tests (node:test)
+└── test/                    131 tests (node:test)
 ```
 
 ---

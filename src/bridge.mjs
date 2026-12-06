@@ -190,6 +190,9 @@ function finish(task, res, bin, timeoutMs) {
   } else {
     const out = cleanOutput(task.agent, res.stdout ?? '');
     const bad = NO_ANSWER.find((re) => re.test(out));
+    // Evidência de execução declarada pelo agente (o codemode escreve "tessera: ran-code=N").
+    const ran = /tessera: ran-code=(\d+)/.exec(res.stderr ?? '');
+    if (ran) task.ranCode = Number(ran[1]);
     if (!out) {
       task.status = 'failed';
       task.error = 'empty answer';
@@ -731,6 +734,14 @@ export async function cascade({
   // hedgeMs: quanto o agente rápido tem sozinho. Se não responder nesse tempo, os demais
   // começam e ele segue como mais um ramo. 0 = esperar ele terminar (comportamento antigo).
   hedgeMs = 0, budgetMs = 0, harness = {},
+  // fastSelfChecks: o agente rápido confere a própria resposta rodando código (codemode).
+  // A cascata espera por ele (até o hedge, se houver) mesmo sem verificador externo, e a
+  // resposta dele volta direto quando rodou código e nenhum teste externo se aplica.
+  // Motivo (06/dez/2026, titan): na cascata com o codemode, a síntese trocou a resposta
+  // calculada dele pela errada dos outros (hard-qa-sextas-13), e uma resposta errada que
+  // passou nos testes gerados cancelou o codemode ainda rodando (hard-semver). Sozinho, o
+  // codemode fez 31 e 30 de 33; a cascata com ele, 28 e 31.
+  fastSelfChecks = false,
   ...fanoutOpts
 }) {
   const started = Date.now();
@@ -754,11 +765,16 @@ export async function cascade({
   const never = new Promise(() => {});
   const unverifiable = Promise.resolve(verify ? (verify.ready ?? true) : false)
     .catch(() => false).then((can) => (can ? never : null));
-  const first = await Promise.race([firstP, unverifiable, ...(hedge ? [hedge] : [])]);
+  const first = await Promise.race([firstP, ...(fastSelfChecks ? [] : [unverifiable]), ...(hedge ? [hedge] : [])]);
   clearTimeout(hedgeTimer);
   if (first?.verify?.pass) {
     const ms = Date.now() - started;
     return { branches: [first], final: { ...first, name: 'selecao', synthesized: false, selectedBy: 'fast' }, branchesMs: ms, totalMs: ms, escalated: false };
+  }
+  const noExternalCheck = !first?.verify || first.verify.skipped;
+  if (fastSelfChecks && first?.status === 'done' && first.output && first.ranCode > 0 && noExternalCheck) {
+    const ms = Date.now() - started;
+    return { branches: [first], final: { ...first, name: 'selecao', synthesized: false, selectedBy: 'fast-executed' }, branchesMs: ms, totalMs: ms, escalated: false };
   }
   const rest = agents.filter((a) => a !== fast);
   const escalatedAt = Date.now();
