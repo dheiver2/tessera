@@ -7,6 +7,8 @@ import { cascade, fanout, buildCommand, delegateAsync } from '../src/bridge.mjs'
 import { parseTestCases, autoVerifier, probeCalls, behaviorSig, expressionVerifier, answerMatches, evalExpressions, parseExpression, autoCheck, withoutExpression, findExpressions, localExpression } from '../src/microagents.mjs';
 import { runCodeTests, runCodeCalls, runProgram } from '../src/sandbox.mjs';
 import { summarize, renderMarkdown } from '../src/eval.mjs';
+import { runCodemode } from '../src/codemode.mjs';
+import { runScript } from '../src/sandbox.mjs';
 
 const fresh = () => mkdtempSync(join(tmpdir(), 'tessera-cascade-'));
 const AGENTS = ['CODEX', 'OPENCLAW', 'HERMES', 'CLAUDE'];
@@ -784,6 +786,17 @@ test('buildCommand: Claude com ferramentas roda o Bash na sandbox dele; sem a op
   assert.ok(!buildCommand('codex', 'p', {}).args.includes('--sandbox'));
 });
 
+test('buildCommand: Hermes enxuto só com as opções do harness; sem elas, o Hermes padrão', () => {
+  const lean = buildCommand('hermes', 'p', { harness: { hermesIgnoreRules: true, hermesToolsets: 'terminal,file,code_execution', hermesMaxTokens: 4096 } });
+  assert.ok(lean.args.includes('--ignore-rules'));
+  assert.equal(lean.args[lean.args.indexOf('-t') + 1], 'terminal,file,code_execution');
+  assert.equal(lean.env.HERMES_MAX_TOKENS, '4096');
+  assert.deepEqual(lean.args.slice(-2), ['-q', 'p'], 'o pedido continua no fim');
+  const plain = buildCommand('hermes', 'p', {});
+  assert.ok(!plain.args.includes('--ignore-rules') && !plain.args.includes('-t'));
+  assert.ok(!('HERMES_MAX_TOKENS' in plain.env));
+});
+
 test('pasta própria: cada execução numa pasta nova, apagada no fim; código escrito em arquivo vira a resposta', async () => {
   const root = fresh();
   const file = join(root, 'escreve.cjs');
@@ -810,4 +823,40 @@ process.stdout.write('Pronto: escrevi solve.js.');`);
     assert.equal(c.harvested, undefined, 'sem isolate, nada é colhido');
     assert.ok(existsSync(join(root, 'solve.js')), 'sem isolate, roda em root como antes');
   } finally { clear(); }
+});
+
+test('codemode: o modelo roda JavaScript na sandbox e responde com o que viu', async () => {
+  const seen = [];
+  const chat = async (messages, tools) => {
+    seen.push({ n: messages.length, tools: Boolean(tools) });
+    const tool = messages.at(-1).role === 'tool' ? messages.at(-1) : null;
+    if (!tool) return { content: '', tool_calls: [{ id: 'c1', type: 'function', function: { name: 'run_js', arguments: JSON.stringify({ code: 'console.log(parseInt(0.0000005))' }) } }] };
+    return { content: `O valor é ${tool.content.trim()}.` };
+  };
+  const r = await runCodemode('Quanto retorna parseInt(0.0000005)?', { chat });
+  assert.equal(r.answer, 'O valor é 5.');
+  assert.equal(r.runs, 1);
+  assert.deepEqual(seen.map((x) => x.tools), [true, true]);
+});
+
+test('codemode: última volta sem ferramenta força a resposta; sandbox sem arquivos e com prazo', async () => {
+  const chat = async (m, tools) => (tools ? { content: '', tool_calls: [{ id: 'x', type: 'function', function: { name: 'run_js', arguments: '{"code":"console.log(1)"}' } }] } : { content: 'fim' });
+  const r = await runCodemode('p', { chat, maxTurns: 3 });
+  assert.equal(r.answer, 'fim');
+  const empty = await runCodemode('p', { chat: async (m, tools) => (tools ? { content: 'rascunho ```js\nf()\n```', tool_calls: [{ id: 'y', type: 'function', function: { name: 'run_js', arguments: '{"code":"1"}' } }] } : { content: '' }), maxTurns: 2 });
+  assert.equal(empty.answer, 'rascunho ```js\nf()\n```', 'última volta vazia: vale o último texto');
+  assert.equal(r.runs, 2);
+  assert.match(runScript("require('fs').readFileSync('/etc/hosts')").stderr, /ERR_ACCESS_DENIED|permission/i);
+  assert.equal(runScript('for(;;){}', { timeoutMs: 500 }).timedOut, true);
+});
+
+test('buildCommand: codemode fala com o gateway pelo ambiente; sem gateway, erro', () => {
+  const c = buildCommand('codemode', 'p', { provider: { baseUrl: 'http://g/v1', keyEnv: 'K', key: 'k', model: 'm', microParams: { a: 1 } } });
+  assert.equal(c.bin, process.execPath);
+  assert.equal(c.input, 'p');
+  assert.equal(c.env.TESSERA_BASE_URL, 'http://g/v1');
+  assert.equal(c.env.TESSERA_KEY_ENV, 'K');
+  assert.equal(c.env.K, 'k');
+  assert.equal(c.env.TESSERA_MODEL, 'm');
+  assert.throws(() => buildCommand('codemode', 'p', {}), /gateway/);
 });

@@ -194,6 +194,45 @@ Troca "um modelo escolhe" por "o resultado se prova".
 - **Já tentado e descartado (07/nov):** pedir ao modelo um programa que calcule a resposta. Ele escrevia no programa o mesmo engano e errou 5 de 8 perguntas.
 - Dados: `~/.tessera/ab6-expressao/`.
 
+**Hermes na cascata** (22/nov; análise só dos resultados gravados, sem rodar nada).
+- **Custa sem entregar.** Na v4, o Hermes não respondeu nenhuma das 63 tarefas dentro da cascata. Mesmo assim, começou em 32 delas e rodou cerca de 340 s por rodada, um quinto do tempo total das tarefas, ocupando o roteador que atende um pedido por vez.
+- **É forte em código.** Sozinho, foi o melhor em código na rodada 10 (12 de 14). Nas duas rodadas da v4, empatou com a cascata em código (20 de 28) e ficou acima do Claude (17).
+- **Quanto acrescentaria em código:**
+  - No máximo 5 tarefas nas duas rodadas, levando a cascata de 20 para 25 de 28.
+  - Realista: 3 (`hard-semver`, `hard-dia-semana`, `hard-inverter-grafemas`). Nelas, a cascata já gastava os 150 s sem resposta certa.
+  - Nas duas de `hard-atoi`, uma resposta errada passou nos testes gerados e decidiu antes; o Hermes não mudaria isso.
+- **O preço é tempo.** Sozinho, ele levou de 85 a 123 s nessas tarefas. Dividindo o roteador com os outros, passaria do orçamento.
+- **Por que ele demorava** (investigado em 22/nov):
+  - Cada tarefa era uma única chamada ao modelo, sem ferramenta nenhuma, com cerca de 17,2 mil tokens de entrada para umas 250 de saída.
+  - O pedido levava 19 ferramentas, que somavam 51,6 mil caracteres de definições. As maiores nem são usadas pela Tessera: `cronjob`, `session_search`, `delegate_task`, `skill_manage`.
+  - Também levava um prompt de sistema de uns 20 mil caracteres, com a lista de skills e o perfil pessoal da memória, e um teto de saída de 65.536 tokens.
+  - No `mangaba-titan` (GPU que atende vários pedidos ao mesmo tempo), o mesmo pedido leva de 6 a 12 s. Os 80 s de 7/nov vinham do backend antigo com esse pedido grande, não do Hermes.
+  - Esse backend saiu do ar na migração de 18/nov, então não dá para medir de novo nele.
+- **Hermes enxuto:** `--ignore-rules -t terminal,file,code_execution` e `HERMES_MAX_TOKENS=4096`, sem mexer no `config.yaml` global.
+  - Ficam 7 ferramentas e cerca de 4,9 mil tokens de entrada (−72%). O perfil pessoal deixa de ir no pedido.
+  - No titan, em 3 tarefas (`hard-semver`, `hard-dia-semana`, `hard-qa-fev-1900`), o enxuto acertou 3 de 3, em 5 a 11 s. O padrão acertou 2 de 3, em 6 a 12 s.
+  - Dados em `~/.tessera/hermes-enxuto/`.
+- **O modelo das rodadas saiu do ar.** `mangaba-agente-rapido` foi aposentado, e o roteador manda o nome para `mangaba-agente`, em CPU. A única GPU no roteador agora é o `mangaba-titan`, que atende vários pedidos ao mesmo tempo. Com ele, deixa de valer a limitação de um pedido por vez que pesou na v4 e na v5.
+- **Próximo passo:** medir a Tessera de novo no titan, já com o Hermes enxuto, com os agentes sozinhos e a cascata na mesma rodada. O titan atende outros produtos, então a rodada precisa de cuidado com a carga.
+
+**Medição no `mangaba-titan` e o agente codemode** (06/dez).
+- **Chave própria:** a Tessera ganhou uma chave só dela no roteador. Na rodada 1 não houve nenhum erro 429.
+- **Rodada 1 de 3** (33 tarefas): Claude 29, cascata v4 29, Codex 24, Hermes padrão 24, OpenClaw 23, Hermes enxuto 23. O p95 da cascata foi 43 s, contra 21 s do Claude. Empatou de novo.
+- **Hermes enxuto:** passou no critério fixado antes. Acertou 23 contra 24 do padrão (margem de 1) e teve p50 de 7 s contra 16 s.
+- **codemode, agente próprio:** uma ferramenta só, `run_js`, rodando na sandbox local. É a ideia do Code Mode da Cloudflare, sem Cloudflare.
+  - Primeira versão: 26 de 33. Acertou 11 de 11 perguntas, mas só 7 de 14 em código, porque testava só os exemplos do enunciado.
+  - Corrigido (testes próprios de casos-limite, 8 voltas, pedido explícito da resposta final): 31 e 30 de 33 em duas passadas, com 12 de 14 em código. p50 de 3 s; p95 de 65 a 81 s.
+  - Essas passadas não foram na mesma rodada do Claude. As rodadas 2 e 3 comparam todos juntos, inclusive a cascata com o codemode como agente rápido.
+- **Critérios fixados antes:** `~/.tessera/ab7-titan/criterios.md`. Os dados de cada rodada também estão em `~/.tessera/ab7-titan/`.
+
+**Plano para virar inovação** (cada fase com critério de sucesso e de parada fixados antes):
+- **Fase 0:** linha de base no titan, três rodadas, e busca formal de trabalhos parecidos. Em andamento.
+- **Fase 1:** escolher o agente por tarefa, com chance de acerto calibrada (Brier), em vez da ordem fixa. Na rodada 1, código ficaria com o Claude e perguntas com o codemode.
+- **Fase 2:** conferir por evidência executável: Python, SQL, datas, e o bug apontado numa revisão rodado de verdade. Quando todas as respostas divergem do valor calculado, devolver o próprio valor.
+- **Fase 3:** revisão cruzada só quando os agentes divergem.
+- **Fase 4:** um modelo diferente por agente, para os erros deixarem de coincidir.
+- **Fase 5:** conjunto de testes público "harness contra harness no mesmo modelo", preprint e registro de PI do método que funcionar.
+
 **Falta:**
 - Pergunta com expressão em que todas as respostas divergem do valor calculado: devolver o valor (ou sintetizar com ele) em vez da maioria. Medir antes.
 - Mais rodadas da v4. Nas 30 tarefas comuns às duas rodadas: 49 × 48 do Claude, ainda sem vitória clara.

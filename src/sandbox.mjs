@@ -130,3 +130,22 @@ ${code}
   const ok = results.filter(Boolean).length;
   return { pass: ok === results.length, passed: ok, total: results.length, detail: `${ok}/${results.length} tests` };
 }
+
+// Roda um script como está e devolve tudo o que ele imprimiu (stdout e stderr, cortados).
+// Mesma isolação dos testes: node --permission, sem arquivos além do próprio script, sem
+// processos filhos e sem variáveis de ambiente. Usado pelo agente codemode.
+export function runScript(code, { timeoutMs = 5000, maxChars = 4000 } = {}) {
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'tessera-codemode-')));
+  const file = join(dir, 'script.cjs');
+  try {
+    writeFileSync(file, code);
+    const res = spawnSync(process.execPath, ['--permission', `--allow-fs-read=${file}`, file], {
+      encoding: 'utf8', timeout: timeoutMs, cwd: dir, env: { TZ: 'America/Sao_Paulo' },
+    });
+    const timedOut = res.error?.code === 'ETIMEDOUT' || Boolean(res.signal);
+    const cut = (s) => (s.length > maxChars ? `${s.slice(0, maxChars)}\n...[cut]` : s);
+    return { stdout: cut(res.stdout ?? ''), stderr: cut(res.stderr ?? ''), timedOut, code: res.status };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}

@@ -52,6 +52,9 @@ Tessera **does not replace** your agents: it calls the CLIs you already have ins
 > [!IMPORTANT]
 > **v4 (Nov 7, 2026), with every agent running on the best of its own harness, is tied with Claude Code alone: over two rounds on the same 30 hard tasks, the cascade got 49 right and Claude 48.** The first round went to the cascade (25 vs. 23), the second to Claude (25 vs. 24); task by task, the cascade beat Claude 6 times and lost 5. It answered 59 of the 60 tasks. Latency is the weak point: the cascade's p95 is the 150 s budget, 2.8× Claude's in the first round (55 s) and 1.5× in the second (100 s).
 
+> [!NOTE]
+> **Re-measuring on `mangaba-titan` (Dec 2026, in progress).** The model behind the rounds above (`mangaba-agente-rapido`) was retired from the gateway on Nov 18, so they cannot be reproduced. On `mangaba-titan`, round 1 of 3 (33 tasks): Claude Code alone 29, the v4 cascade 29 (p95 43 s vs. 21 s). Tessera's own new agent, **codemode** ([below](#-codemode-tesseras-own-agent)), got 31 and 30 of 33 in two separate passes, with every question and review right. Those passes did not run in the same round as Claude, so they are not yet a result: rounds 2 and 3, with every agent and both cascades in the same round, are running.
+
 | Part | Status | Evidence |
 |:---|:---:|:---|
 | Sync (`sync`, `doctor`) | ✅ | Tests for idempotency, content preservation and conflicts |
@@ -61,7 +64,8 @@ Tessera **does not replace** your agents: it calls the CLIs you already have ins
 | Gateway-agnostic | ✅ | No gateway by default; any gateway via `~/.tessera/provider.json` or env vars |
 | Each agent on the best of its harness | ✅ | Claude Code runs commands in its sandbox (writes outside its folder are blocked), Codex runs with `workspace-write`, each agent gets its own folder and code it writes to files reaches its answer. On the same 30 tasks, Codex went from a mean of 17.2 over 6 rounds to 22, and Claude answered all 30 |
 | Claude Code · Codex · OpenClaw | ✅ | p50 of 9 to 13 s in the latest round |
-| Hermes | ⚠️ | The least stable and the slowest: 12 of 30 with 17 timeouts in the first v4 round, 24 of 30 with 3 in the second; p50 of 85 s. In the second round it was the best on code (12 of 14) |
+| Hermes | ✅ | Runs lean in Tessera: terminal, file and code tools only, no memory or skills in the prompt, output capped. The request shrank 72% (17.2k → 4.9k tokens) and the user's personal profile no longer goes to the gateway. On `mangaba-titan`: 23 of 33 lean vs. 24 default, p50 7 s vs. 16 s |
+| codemode, Tessera's own agent | 🧪 | One tool: run JavaScript in the local sandbox. 31 and 30 of 33 in two passes on `mangaba-titan`; same-round comparison in progress |
 | **Tessera better than each agent** | ⚠️ | v4: 49 vs. 48 (Claude) over two rounds on the same 30 tasks, a tie; v1: 26.8 vs. 25.7 over 6 rounds. Not a clear win. See [results](#-measured-results) |
 | p95 latency ≤ 1.5× the best agent | ❌ | v4: the 150 s budget, 2.8× Claude's p95 in the first round (55 s) and 1.5× in the second (100 s), just over the target. v1 was within 1.5× in 4 of 6 rounds, against agents without tools |
 
@@ -403,6 +407,8 @@ Every step was kept only if it held up against the single agents in the same rou
 | Nov 7 | v4: every agent on the best of its harness, code votes by behavior, quoted expressions are run (1 round, 30 tasks) | 25 vs. 23 for Claude with tools and 22 for v1 in the same round; every task answered; p95 2.8× Claude's |
 | Nov 7 | v4 measured again (all 33 tasks) | 24 vs. 25 for Claude on the first round's 30 tasks: 49 vs. 48 over both, a tie; p95 1.5× Claude's |
 | Nov 9 | Quoted JavaScript expressions are found in the question text, with no model call | On the four JavaScript questions, 4 runs each against v4: 15 of 16 right for both, p50 22 s → 12 s. On the answers recorded over 8 rounds, the three hard ones go from 16 to 23 of 24 |
+| Nov 22 | Lean Hermes: only the tools a coding task needs, no memory in the prompt, output capped | Request 72% smaller; Hermes had answered none of the 63 cascade tasks of v4 while using a fifth of the gateway's time. Its slowness came from how the old backend handled its 17k-token request |
+| Dec 6 | Re-measuring on `mangaba-titan`; codemode, Tessera's own agent | Round 1: Claude 29, cascade 29 of 33. codemode 26 of 33, then 31 and 30 after it started testing its own edge cases (code 7 → 12 of 14). Same-round rounds 2 and 3 in progress |
 
 Every round in detail, with decision paths and the tasks won and lost: [`docs/RESULTS.md`](docs/RESULTS.md). Raw files: [`evals/resultados/`](evals/resultados/); aggregation script: [`evals/agregar.mjs`](evals/agregar.mjs).
 
@@ -485,16 +491,26 @@ How each agent is pointed at the gateway, without changing its global configurat
 `framework.json > harness` sets what each agent can use in `fanout` and `eval`:
 
 ```json
-"harness": { "claudeTools": "Bash,Read,Write,Edit", "codexSandbox": "workspace-write" }
+"harness": { "claudeTools": "Bash,Read,Write,Edit", "codexSandbox": "workspace-write",
+             "hermesIgnoreRules": true, "hermesToolsets": "terminal,file,code_execution", "hermesMaxTokens": 4096 }
 ```
 
 | Field | Default | Effect |
 |:---|:---|:---|
 | `claudeTools` | `Bash,Read,Write,Edit` | Claude Code gets these tools with its sandbox on and edits accepted (in `-p` there is no one to approve them): commands run, writes outside the working folder are blocked. `""` turns the tools off. The synthesis always runs without tools |
 | `codexSandbox` | `workspace-write` | `codex exec --sandbox workspace-write`: Codex can write and run commands in its folder |
+| `hermesIgnoreRules` | `true` | `hermes chat --ignore-rules`: no memory, SOUL, AGENTS.md or preloaded skills in the prompt |
+| `hermesToolsets` | `terminal,file,code_execution` | `-t`: only the toolsets a coding task needs (7 tools instead of 19) |
+| `hermesMaxTokens` | `4096` | `HERMES_MAX_TOKENS`: output cap per call (Hermes asked for 65,536) |
 | `isolate` | `false` (`--isolate`; always on in `eval`) | a new empty folder per agent and run, under `work/` in the root; code files the agent writes there are added to its answer, and the folder is removed |
 
-OpenClaw and Hermes keep the tools set in their own configuration (`openclaw.json`, Hermes' `config.yaml`). `do`, `delegate` and `pipeline` do not read `harness`: Claude runs there with `--tools ""` and Codex with its default sandbox.
+OpenClaw keeps the tools set in `openclaw.json`. Hermes' own `config.yaml` is never changed: the lean setup is all command-line options and one environment variable. `do`, `delegate` and `pipeline` do not read `harness`: Claude runs there with `--tools ""` and Codex with its default sandbox.
+
+### 🧪 codemode: Tessera's own agent
+
+An agent with a single tool, `run_js`: the model writes a Node.js script, Tessera runs it in the local sandbox (`node --permission`: no files, no network, no child processes, no environment) and returns what it printed. Before answering, the agent computes the value a question asks for, and for code it runs every example in the task plus at least six tests of its own for the edge cases the task implies, fixing the code until they pass. After 8 turns it is asked for its final answer.
+
+The idea comes from Cloudflare's [Code Mode](https://developers.cloudflare.com/agents/tools/codemode/) (the model writes code instead of calling tools one by one), without Cloudflare: it runs on-premises, against the same gateway as the other agents. Add `"codemode"` to `fanout.agents` and a model in `models.codemode` to use it.
 
 ### 🔧 Change an agent's command
 
@@ -518,7 +534,8 @@ In `fanout` and `eval`, with the default `harness`:
 | claude | `claude -p --tools Bash,Read,Write,Edit --permission-mode acceptEdits --settings <sandbox on>` (stdin) | same, with `--bare` |
 | codex | `codex exec --skip-git-repo-check --sandbox workspace-write <prompt>` | same + `-c model_provider=tessera ...` and `-m <model>` |
 | openclaw | `openclaw agent --local --agent main --session-id <new> --thinking off --message <prompt>` | same + `--model <model>` |
-| hermes | `hermes chat -Q -q <prompt>` | same + `--provider <hermesProvider> -m <model>` |
+| hermes | `hermes chat -Q --ignore-rules -t terminal,file,code_execution -q <prompt>` (`HERMES_MAX_TOKENS=4096`) | same + `--provider <hermesProvider> -m <model>` |
+| codemode | needs a gateway | `node bin/codemode-agent.mjs` (stdin), talks to the gateway directly |
 
 - **Without `harness`** (`do`, `delegate`, `pipeline`, the synthesis): Claude gets `--tools ""`, which keeps its initial prompt small, and Codex runs without `--sandbox`.
 - **OpenClaw needs an agent:** pass `--agent-id main` (or your id) to any command.
@@ -559,6 +576,8 @@ tessera tasks
 | ✅ | Latency: hedge, time budget, three-sample tests | Done: p95 is the 150 s budget, within 1.5× of the best agent in 4 of 6 rounds |
 | ✅ | v4: each agent on the best of its harness, code votes by behavior, quoted expressions are run | Done: 49 vs. 48 for Claude over two rounds, a tie |
 | ⏭️ | Beat Claude with its tools, now the fastest and most accurate single agent (p50 9 s), by more than the noise between rounds, with p95 within 1.5× of Claude's | Next |
+| 🔄 | Three same-round rounds on `mangaba-titan`, with codemode alone and as the cascade's fast agent | In progress |
+| ⏭️ | Pick the agent per task with calibrated odds (codemode answered every question; Claude is best on code) | Next |
 | ⏭️ | Hermes: 17 timeouts in the first v4 round and 3 in the second; find the cause | Next |
 | ⏭️ | Stricter majority (no 2 × 2 ties) and a check on single answers | Later |
 | ⏭️ | **Phase 2**: free-text agreement without synthesis | Planned |
@@ -578,7 +597,8 @@ tessera/
 ├── src/
 │   ├── bridge.mjs           agents and their harness, fanout, cascade, verification, majority, synthesis
 │   ├── microagents.mjs      micro-agents: generated tests and the expression check, straight to the gateway
-│   ├── sandbox.mjs          runs answers on test cases with node --permission
+│   ├── codemode.mjs         codemode agent: one run_js tool over the sandbox (CLI in bin/codemode-agent.mjs)
+│   ├── sandbox.mjs          runs answers, tests and codemode scripts with node --permission
 │   ├── eval.mjs             tasks, grading and report
 │   ├── adapters/            how each agent is called
 │   └── sync.mjs · writer.mjs · canonical.mjs
@@ -591,7 +611,7 @@ tessera/
 ├── examples/                gateway configuration example
 ├── docs/                    PLANO.md (phased plan) · RESULTS.md (every round)
 ├── .github/workflows/       tests on Node 22 and 24 on every push
-└── test/                    117 tests (node:test)
+└── test/                    121 tests (node:test)
 ```
 
 ---
